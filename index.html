@@ -108,9 +108,9 @@
       <!-- Q&A with AI Coach -->
       <div class="qa-section">
         <div class="qa-header">
-          <button id="qa-toggle" class="qa-toggle">
-            💬 この問題についてAIに質問する
-          </button>
+          <h2 id="qa-title" class="qa-title">
+            <span aria-hidden="true">💬</span> この問題についてAIに質問する
+          </h2>
           <span class="app-version" id="app-version"></span>
         </div>
         <div id="qa-container" class="qa-container">
@@ -122,6 +122,7 @@
             <textarea
               id="qa-input"
               class="qa-input"
+              aria-labelledby="qa-title"
               placeholder="質問を入力... (Enterで送信。続けて何回でも質問可能)"
             ></textarea>
             <button id="btn-qa-ask" class="btn-secondary">送信</button>

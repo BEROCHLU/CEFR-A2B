@@ -578,21 +578,9 @@ button:disabled {
   gap: 12px;
 }
 
-.qa-toggle {
-  background: none;
-  border: none;
-  color: #93c5fd;
+.qa-title {
   font-size: 0.9rem;
-  cursor: pointer;
-  padding: 0;
-  text-align: left;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.qa-toggle:hover {
-  text-decoration: underline;
+  font-weight: 600;
 }
 
 .qa-container {
@@ -1299,15 +1287,14 @@ footer {
 
 
 .qa-header {
-  position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .app-version {
-  position: absolute;
-  right: 0;
+  flex-shrink: 0;
   font-size: 0.72rem;
   line-height: 1;
   color: #64748b;

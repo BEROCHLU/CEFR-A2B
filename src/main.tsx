@@ -13,18 +13,6 @@ import './style.css';
 // データセット設定（レジストリ）
 // ========================================================
 const DATASET_CONFIG: Record<string, DatasetConfigItem> = {
-  standard: {
-    id: 'standard',
-    name: '標準 (152問)',
-    shortName: '標準',
-    data: u3StandardPhrases
-  },
-  extra: {
-    id: 'extra',
-    name: '標準・追加 (67問)',
-    shortName: '標準・追加',
-    data: u3ExtraPhrases
-  },
   u2: {
     id: 'u2',
     name: '基礎 (240問)',
@@ -36,6 +24,18 @@ const DATASET_CONFIG: Record<string, DatasetConfigItem> = {
     name: '基礎・追加 (100問)',
     shortName: '基礎・追加',
     data: u2ExtraPhrases
+  },
+  standard: {
+    id: 'standard',
+    name: '標準 (152問)',
+    shortName: '標準',
+    data: u3StandardPhrases
+  },
+  extra: {
+    id: 'extra',
+    name: '標準・追加 (67問)',
+    shortName: '標準・追加',
+    data: u3ExtraPhrases
   },
   m1: {
     id: 'm1',
@@ -241,7 +241,6 @@ const elAltAnswerItem = document.getElementById('alt-answer-item') as HTMLElemen
 const elAltAnswer = document.getElementById('alt-answer') as HTMLElement;
 
 const elQaSection = document.querySelector('.qa-section') as HTMLElement;
-const elQaToggle = document.getElementById('qa-toggle') as HTMLButtonElement;
 const elQaContainer = document.getElementById('qa-container') as HTMLElement;
 const elQaInput = document.getElementById('qa-input') as HTMLTextAreaElement;
 const elBtnQaAsk = document.getElementById('btn-qa-ask') as HTMLButtonElement;
@@ -1324,11 +1323,6 @@ elUserInput.addEventListener('keydown', (e) => {
       evaluateAnswer();
     }
   }
-});
-
-// Q&A 見出しクリックで入力欄にフォーカス
-elQaToggle.addEventListener('click', () => {
-  elQaInput.focus();
 });
 
 // Q&A 送信ボタン

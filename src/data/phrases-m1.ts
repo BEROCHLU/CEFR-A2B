@@ -547,8 +547,8 @@ export const phrases: CategoryGroup[] = [
       },
       {
         "id": 83,
-        "text": "ご親切にも道案内をしていただけますか。",
-        "answer": "Would you be so kind as to show me the way?"
+        "text": "彼女は親切にも私を助けてくれた。",
+        "answer": "She was so kind as to help me."
       },
       {
         "id": 84,
@@ -1088,7 +1088,7 @@ export const phrases: CategoryGroup[] = [
       {
         "id": 164,
         "text": "私が駅に着いたとき、電車はすでに出発していた。",
-        "answer": "When I arrived at the station, the train had already left."
+        "answer": "The train had already left when I arrived at the station."
       },
       {
         "id": 165,
@@ -1098,7 +1098,7 @@ export const phrases: CategoryGroup[] = [
       {
         "id": 166,
         "text": "午後5時までには、私はこの宿題を終えているだろう。",
-        "answer": "By 5 p.m., I will have finished this homework."
+        "answer": "I will have finished this homework by 5 p.m."
       }
     ]
   },
@@ -1143,7 +1143,7 @@ export const phrases: CategoryGroup[] = [
     ]
   },
   {
-    "category": "「時」を表す構文 - hardly[scarcely] ～ when[before] … / no sooner ～ than …",
+    "category": "「時」を表す構文 - hardly ～ when … / no sooner ～ than … / as soon as",
     "items": [
       {
         "id": 173,
@@ -1153,7 +1153,7 @@ export const phrases: CategoryGroup[] = [
       {
         "id": 174,
         "text": "私が目を閉じるやいなや、目覚まし時計が鳴った。",
-        "answer": "Scarcely had I closed my eyes before the alarm clock rang."
+        "answer": "As soon as I closed my eyes, the alarm clock rang."
       },
       {
         "id": 175,
@@ -1437,7 +1437,7 @@ export const phrases: CategoryGroup[] = [
       },
       {
         "id": 217,
-        "text": "両親のどちらもその知らせを知らなかった。",
+        "text": "両親はどちらもそのニュースを知らなかった。",
         "answer": "Neither of my parents knew the news."
       }
     ]
