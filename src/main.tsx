@@ -106,27 +106,27 @@ class TrainerState {
     return this.getActiveDatasetConfig().data;
   }
 
-  getProgressStorageKey(): string {
-    return `cefr_a2b_completed_${this.activeDatasetKey}_v1`;
+  getDatasetStorageKey(kind: 'completed' | 'bookmarks'): string {
+    const version = this.activeDatasetKey === 'm1' ? 2 : 1;
+    return `cefr_a2b_${kind}_${this.activeDatasetKey}_v${version}`;
   }
 
-  getBookmarkStorageKey(): string {
-    return `cefr_a2b_bookmarks_${this.activeDatasetKey}_v1`;
-  }
-
-  loadProgress(): number[] {
+  loadDatasetItems<T>(kind: 'completed' | 'bookmarks'): T[] {
     try {
-      const key = this.getProgressStorageKey();
-      const saved = localStorage.getItem(key);
-      return saved ? JSON.parse(saved) : [];
+      const saved = localStorage.getItem(this.getDatasetStorageKey(kind));
+      return saved === null ? [] : JSON.parse(saved);
     } catch {
       return [];
     }
   }
 
+  loadProgress(): number[] {
+    return this.loadDatasetItems<number>('completed');
+  }
+
   saveProgress(): void {
     try {
-      localStorage.setItem(this.getProgressStorageKey(), JSON.stringify([...this.completedIds]));
+      localStorage.setItem(this.getDatasetStorageKey('completed'), JSON.stringify([...this.completedIds]));
     } catch (e) {
       console.error('Failed to save progress', e);
     }
@@ -138,18 +138,12 @@ class TrainerState {
   }
 
   loadBookmarks(): BookmarkItem[] {
-    try {
-      const key = this.getBookmarkStorageKey();
-      const saved = localStorage.getItem(key);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
+    return this.loadDatasetItems<BookmarkItem>('bookmarks');
   }
 
   saveBookmarks(): void {
     try {
-      localStorage.setItem(this.getBookmarkStorageKey(), JSON.stringify(this.bookmarks));
+      localStorage.setItem(this.getDatasetStorageKey('bookmarks'), JSON.stringify(this.bookmarks));
     } catch (e) {
       console.error('Failed to save bookmarks', e);
     }

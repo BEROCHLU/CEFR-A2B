@@ -63,7 +63,7 @@ export const phrases: CategoryGroup[] = [
     ]
   },
   {
-    "category": "it 構文 - It takes X ～ to … / It costs X ～ to …",
+    "category": "it 構文 - It takes (X) ～ to … / It costs ～ to …",
     "items": [
       {
         "id": 10,
@@ -94,11 +94,6 @@ export const phrases: CategoryGroup[] = [
         "id": 14,
         "text": "定期的な運動は健康に良いと信じられている。",
         "answer": "It is believed that regular exercise is good for your health."
-      },
-      {
-        "id": 15,
-        "text": "来年に物価がさらに上がると予想されている。",
-        "answer": "Prices are predicted to rise further next year."
       }
     ]
   },
@@ -106,17 +101,17 @@ export const phrases: CategoryGroup[] = [
     "category": "it 構文 - find it ～ to …",
     "items": [
       {
-        "id": 16,
+        "id": 15,
         "text": "私は朝早く起きるのが難しいと感じる。",
         "answer": "I find it difficult to get up early in the morning."
       },
       {
-        "id": 17,
+        "id": 16,
         "text": "彼女はオンラインで買い物をするのが便利だと感じている。",
         "answer": "She finds it convenient to shop online."
       },
       {
-        "id": 18,
+        "id": 17,
         "text": "外国語でジョークを言うのは難しいと私は思う。",
         "answer": "I find it hard to tell jokes in a foreign language."
       }
@@ -126,17 +121,12 @@ export const phrases: CategoryGroup[] = [
     "category": "it 構文 - find[think、feel など] it ～ that …",
     "items": [
       {
-        "id": 19,
+        "id": 18,
         "text": "彼が仕事を辞めたと知って驚いた。",
         "answer": "I found it surprising that he had quit his job."
       },
       {
-        "id": 20,
-        "text": "すべての生徒がルールを守ることが大切だと思う。",
-        "answer": "I think it important that every student follow the rules."
-      },
-      {
-        "id": 21,
+        "id": 19,
         "text": "彼が怒ったのも当然だと思う。",
         "answer": "I think it natural that he got angry."
       }
@@ -146,17 +136,17 @@ export const phrases: CategoryGroup[] = [
     "category": "it 構文 - 強調構文",
     "items": [
       {
-        "id": 22,
+        "id": 20,
         "text": "私が昨日駅で会ったのはトムだった。",
         "answer": "It was Tom that I met at the station yesterday."
       },
       {
-        "id": 23,
+        "id": 21,
         "text": "窓を割ったのは私の弟だった。",
         "answer": "It was my younger brother who broke the window."
       },
       {
-        "id": 24,
+        "id": 22,
         "text": "私が財布をなくしたのはこの公園だった。",
         "answer": "It was in this park that I lost my wallet."
       }
@@ -166,17 +156,17 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - 関係詞の継続用法（非制限用法）",
     "items": [
       {
-        "id": 25,
+        "id": 23,
         "text": "私は昨日ケンに会ったが、彼はとても元気そうだった。",
         "answer": "I met Ken yesterday, who looked very well."
       },
       {
-        "id": 26,
+        "id": 24,
         "text": "彼女は東京へ引っ越したのだが、それは私を驚かせた。",
         "answer": "She moved to Tokyo, which surprised me."
       },
       {
-        "id": 27,
+        "id": 25,
         "text": "私は京都に行ったことがあるが、そこは美しいお寺で有名だ。",
         "answer": "I have been to Kyoto, which is famous for its beautiful temples."
       }
@@ -186,37 +176,37 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - 継続用法（非制限用法）：some of whom[which] など",
     "items": [
       {
-        "id": 28,
+        "id": 26,
         "text": "彼には3人の兄がいるが、全員が医者だ。",
         "answer": "He has three older brothers, all of whom are doctors."
       },
       {
-        "id": 29,
+        "id": 27,
         "text": "私は本を5冊買ったが、そのうち2冊は英語で書かれている。",
         "answer": "I bought five books, two of which are written in English."
       },
       {
-        "id": 30,
+        "id": 28,
         "text": "クラスには20人の生徒がおり、そのうち何人かは海外出身だ。",
         "answer": "There are twenty students in the class, some of whom are from abroad."
       }
     ]
   },
   {
-    "category": "関係詞 - 複合関係詞",
+    "category": "関係詞 - 譲歩を表す whoever / however / whatever",
     "items": [
       {
-        "id": 31,
+        "id": 29,
         "text": "誰が来ても、温かく迎えよう。",
         "answer": "Whoever comes, let's welcome them warmly."
       },
       {
-        "id": 32,
+        "id": 30,
         "text": "どんなに難しくても、この問題を解かなければならない。",
         "answer": "However difficult it may be, we have to solve this problem."
       },
       {
-        "id": 33,
+        "id": 31,
         "text": "君が何を選んでも、私は君の決断を応援するよ。",
         "answer": "Whatever you choose, I will support your decision."
       }
@@ -226,22 +216,22 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - 関係副詞 where、when、why、how の先行詞を使わない用法",
     "items": [
       {
-        "id": 34,
+        "id": 32,
         "text": "ここが私たちが初めて出会った場所だ。",
         "answer": "This is where we first met."
       },
       {
-        "id": 35,
+        "id": 33,
         "text": "日曜日が私が一番リラックスできる時だ。",
         "answer": "Sunday is when I can relax the most."
       },
       {
-        "id": 36,
+        "id": 34,
         "text": "これが私がそのスマホを選んだ理由だ。",
         "answer": "This is why I chose that smartphone."
       },
       {
-        "id": 37,
+        "id": 35,
         "text": "それが彼が問題を解決した方法だ。",
         "answer": "That is how he solved the problem."
       }
@@ -251,17 +241,17 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - what S be / owe what S be to ～ / A is to B what C is to D.",
     "items": [
       {
-        "id": 38,
+        "id": 36,
         "text": "今の彼は昔の彼ではない。",
         "answer": "He is not what he used to be."
       },
       {
-        "id": 39,
+        "id": 37,
         "text": "今日の私があるのは両親のおかげだ。",
         "answer": "I owe what I am today to my parents."
       },
       {
-        "id": 40,
+        "id": 38,
         "text": "読書と心の関係は、食事と体の関係と同じだ。",
         "answer": "Reading is to the mind what food is to the body."
       }
@@ -271,17 +261,17 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - 関係形容詞",
     "items": [
       {
-        "id": 41,
+        "id": 39,
         "text": "私は持っていたわずかなお金をすべて使った。",
         "answer": "I spent what little money I had."
       },
       {
-        "id": 42,
+        "id": 40,
         "text": "雨が降り始め、そのせいで私たちは家にいなければならなかった。",
-        "answer": "It started to rain, for which reason we had to stay home."
+        "answer": "It began to rain, so we had to stay home. "
       },
       {
-        "id": 43,
+        "id": 41,
         "text": "私は持っていた数少ない本をすべて売った。",
         "answer": "I sold what few books I had."
       }
@@ -291,17 +281,17 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - 関係代名詞 what を使った表現",
     "items": [
       {
-        "id": 44,
+        "id": 42,
         "text": "彼はいわゆる「働き者」だ。",
         "answer": "He is what is called a hard worker."
       },
       {
-        "id": 45,
+        "id": 43,
         "text": "悪いことに、帰りの電車に乗り遅れてしまった。",
         "answer": "What was worse, I missed the train home."
       },
       {
-        "id": 46,
+        "id": 44,
         "text": "さらに良いことに、入場料は無料だった。",
         "answer": "What was better, admission was free."
       }
@@ -311,22 +301,22 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - the same ～ as[that] … / such ～ as … / as is often the case with ～",
     "items": [
       {
-        "id": 47,
+        "id": 45,
         "text": "私は昨日なくしたのと同型の時計を買った。",
         "answer": "I bought the same watch as I lost yesterday."
       },
       {
-        "id": 48,
+        "id": 46,
         "text": "これは私が探していたまさにその本だ。",
-        "answer": "This is the same book that I was looking for."
+        "answer": "This is exactly the book I was looking for."
       },
       {
-        "id": 49,
+        "id": 47,
         "text": "このような本は初心者にとても役立つ。",
         "answer": "Such books as this are very useful for beginners."
       },
       {
-        "id": 50,
+        "id": 48,
         "text": "若い人にありがちだが、彼はすぐに行動した。",
         "answer": "As is often the case with young people, he acted quickly."
       }
@@ -336,17 +326,17 @@ export const phrases: CategoryGroup[] = [
     "category": "関係詞 - but / than",
     "items": [
       {
-        "id": 51,
+        "id": 49,
         "text": "失敗しない人はいない。",
         "answer": "There is no one but makes mistakes."
       },
       {
-        "id": 52,
+        "id": 50,
         "text": "必要以上にたくさんのお金を使ってはいけない。",
         "answer": "Don't spend more money than is necessary."
       },
       {
-        "id": 53,
+        "id": 51,
         "text": "子どもを愛さない親はいない。",
         "answer": "There is no parent but loves their children."
       }
@@ -356,17 +346,17 @@ export const phrases: CategoryGroup[] = [
     "category": "助動詞 - had better / ought to / would rather",
     "items": [
       {
-        "id": 54,
+        "id": 52,
         "text": "雨が降りそうなので、傘を持っていったほうがいい。",
         "answer": "It looks like rain, so you had better take an umbrella."
       },
       {
-        "id": 55,
+        "id": 53,
         "text": "私たちは約束を守るべきだ。",
         "answer": "We ought to keep our promises."
       },
       {
-        "id": 56,
+        "id": 54,
         "text": "今日は外食するより家で料理したい。",
         "answer": "I would rather cook at home than eat out today."
       }
@@ -376,17 +366,17 @@ export const phrases: CategoryGroup[] = [
     "category": "助動詞 - 助動詞 + have + 過去分詞",
     "items": [
       {
-        "id": 57,
+        "id": 55,
         "text": "彼女は道に迷ったのかもしれない。",
         "answer": "She may have lost her way."
       },
       {
-        "id": 58,
+        "id": 56,
         "text": "もっと早く出発するべきだったのに。",
         "answer": "We should have left earlier."
       },
       {
-        "id": 59,
+        "id": 57,
         "text": "彼がそんなことを言ったはずがない。",
         "answer": "He cannot have said such a thing."
       }
@@ -396,18 +386,18 @@ export const phrases: CategoryGroup[] = [
     "category": "助動詞 - may[might] as well ～ / might as well ～ as … / may well ～",
     "items": [
       {
-        "id": 60,
+        "id": 58,
         "text": "バスが来ないので、歩いたほうがよさそうだ。",
         "answer": "The bus isn't coming, so we might as well walk."
       },
       {
-        "id": 61,
+        "id": 59,
         "text": "そんなつまらない映画を見るくらいなら、寝たほうがましだ。",
-        "answer": "You might as well sleep as watch such a boring movie."
+        "answer": "I'd rather sleep than watch such a boring movie."
       },
       {
-        "id": 62,
-        "text": "彼女が怒る可能性は十分にある。",
+        "id": 60,
+        "text": "彼女が怒る可能性は十分にある。（彼女は怒るかもしれない。）",
         "answer": "She may well get angry."
       }
     ]
@@ -416,37 +406,42 @@ export const phrases: CategoryGroup[] = [
     "category": "不定詞 - seem[appear] to ～",
     "items": [
       {
-        "id": 63,
+        "id": 61,
         "text": "彼はとても疲れているようだ。",
         "answer": "He seems to be very tired."
       },
       {
-        "id": 64,
+        "id": 62,
         "text": "彼女はそのニュースを知っているようだ。",
         "answer": "She seems to know the news."
       },
       {
-        "id": 65,
+        "id": 63,
         "text": "子どもたちは新しい先生を気に入っているようだ。",
         "answer": "The children appear to like the new teacher."
       }
     ]
   },
   {
-    "category": "不定詞 - be said to ～",
+    "category": "不定詞 - be said[believed、predicted など] to ～",
     "items": [
       {
-        "id": 66,
+        "id": 64,
+        "text": "来年に物価がさらに上がると予想されている。",
+        "answer": "Prices are predicted to rise further next year."
+      },
+      {
+        "id": 65,
         "text": "このお城は300年前に建てられたと言われている。",
         "answer": "This castle is said to have been built 300 years ago."
       },
       {
-        "id": 67,
+        "id": 66,
         "text": "彼は5か国語を話せると言われている。",
         "answer": "He is said to speak five languages."
       },
       {
-        "id": 68,
+        "id": 67,
         "text": "その湖には大きな魚が棲んでいると言われている。",
         "answer": "A huge fish is said to live in that lake."
       }
@@ -456,17 +451,17 @@ export const phrases: CategoryGroup[] = [
     "category": "不定詞 - 完了不定詞",
     "items": [
       {
-        "id": 69,
+        "id": 68,
         "text": "彼女は学生時代にフランスに住んでいたようだ。",
         "answer": "She appears to have lived in France when she was a student."
       },
       {
-        "id": 70,
+        "id": 69,
         "text": "昨日あなたに会えてうれしかった。",
         "answer": "I am glad to have met you yesterday."
       },
       {
-        "id": 71,
+        "id": 70,
         "text": "彼は昨夜よく眠れなかったようだ。",
         "answer": "He seems not to have slept well last night."
       }
@@ -476,17 +471,17 @@ export const phrases: CategoryGroup[] = [
     "category": "不定詞 - 知覚動詞と使役動詞の原形不定詞とその受動態",
     "items": [
       {
-        "id": 72,
+        "id": 71,
         "text": "私は誰かがドアをノックするのを聞いた。",
         "answer": "I heard someone knock on the door."
       },
       {
-        "id": 73,
+        "id": 72,
         "text": "彼は私に部屋を掃除させた。",
         "answer": "He made me clean the room."
       },
       {
-        "id": 74,
+        "id": 73,
         "text": "私は彼の部屋を掃除させられた。",
         "answer": "I was made to clean his room."
       }
@@ -496,17 +491,17 @@ export const phrases: CategoryGroup[] = [
     "category": "不定詞 - be to ～ / 独立不定詞",
     "items": [
       {
-        "id": 75,
+        "id": 74,
         "text": "会議は午前10時に始まる予定だ。",
         "answer": "The meeting is to start at 10 a.m."
       },
       {
-        "id": 76,
+        "id": 75,
         "text": "正直に言うと、私はその仕事が好きではない。",
         "answer": "To be honest, I don't like that job."
       },
       {
-        "id": 77,
+        "id": 76,
         "text": "さらに悪いことに、雨が降り始めた。",
         "answer": "To make matters worse, it started to rain."
       }
@@ -516,17 +511,17 @@ export const phrases: CategoryGroup[] = [
     "category": "不定詞 - have something[nothing など] to do with ～",
     "items": [
       {
-        "id": 78,
+        "id": 77,
         "text": "私はこの事故とは何の関係もない。",
         "answer": "I have nothing to do with this accident."
       },
       {
-        "id": 79,
+        "id": 78,
         "text": "それは私たちの計画と何か関係がありますか。",
         "answer": "Does that have anything to do with our plan?"
       },
       {
-        "id": 80,
+        "id": 79,
         "text": "食事は健康と大いに関係がある。",
         "answer": "Diet has a lot to do with health."
       }
@@ -536,22 +531,22 @@ export const phrases: CategoryGroup[] = [
     "category": "不定詞 - in order to ～ / so as to ～ / so ～ as to … / ～ enough to …",
     "items": [
       {
-        "id": 81,
+        "id": 80,
         "text": "始発電車に乗るために、私は5時に起きた。",
         "answer": "I got up at five in order to catch the first train."
       },
       {
-        "id": 82,
+        "id": 81,
         "text": "誰も起こさないように、彼女は静かに歩いた。",
         "answer": "She walked quietly so as not to wake anyone up."
       },
       {
-        "id": 83,
+        "id": 82,
         "text": "彼女は親切にも私を助けてくれた。",
         "answer": "She was so kind as to help me."
       },
       {
-        "id": 84,
+        "id": 83,
         "text": "彼は試験に受かるほど頭が良い。",
         "answer": "He is smart enough to pass the exam."
       }
@@ -561,37 +556,37 @@ export const phrases: CategoryGroup[] = [
     "category": "分詞・分詞構文 - 現在分詞と過去分詞の使い分け",
     "items": [
       {
-        "id": 85,
+        "id": 84,
         "text": "あそこで走っている男の子は私の弟です。",
         "answer": "The boy running over there is my brother."
       },
       {
-        "id": 86,
+        "id": 85,
         "text": "これは日本で作られたカメラです。",
         "answer": "This is a camera made in Japan."
       },
       {
-        "id": 87,
+        "id": 86,
         "text": "ベンチで寝ている猫はとてもかわいい。",
         "answer": "The cat sleeping on the bench is very cute."
       }
     ]
   },
   {
-    "category": "分詞・分詞構文 - S + V + 現在分詞・過去分詞 / S + V（知覚動詞）+ O + 現在分詞・過去分詞",
+    "category": "分詞・分詞構文 - S + V + 現在分詞 / 知覚動詞 + O + 現在分詞・過去分詞",
     "items": [
       {
-        "id": 88,
+        "id": 87,
         "text": "彼女は窓のそばに座って本を読んでいた。",
         "answer": "She sat reading a book by the window."
       },
       {
-        "id": 89,
+        "id": 88,
         "text": "私は彼女がピアノを弾いているのを見た。",
         "answer": "I saw her playing the piano."
       },
       {
-        "id": 90,
+        "id": 89,
         "text": "私は自分の名前が呼ばれるのを聞いた。",
         "answer": "I heard my name called."
       }
@@ -601,37 +596,37 @@ export const phrases: CategoryGroup[] = [
     "category": "分詞・分詞構文 - 分詞構文：基本形 / 否定",
     "items": [
       {
-        "id": 91,
+        "id": 90,
         "text": "通りを歩いていて、私は古い友人にばったり会った。",
         "answer": "Walking along the street, I ran into an old friend."
       },
       {
-        "id": 92,
+        "id": 91,
         "text": "その手紙を読んで、彼はとても喜んだ。",
         "answer": "Reading the letter, he became very happy."
       },
       {
-        "id": 93,
+        "id": 92,
         "text": "何と言っていいか分からなかったので、私は黙っていた。",
         "answer": "Not knowing what to say, I kept silent."
       }
     ]
   },
   {
-    "category": "分詞・分詞構文 - being の省略（進行形・受動態・形容詞）",
+    "category": "分詞・分詞構文 - 過去分詞で始まる分詞構文",
     "items": [
       {
-        "id": 94,
+        "id": 93,
         "text": "高い山に囲まれているので、その村は冬がとても寒い。",
         "answer": "Surrounded by high mountains, the village is very cold in winter."
       },
       {
-        "id": 95,
+        "id": 94,
         "text": "英語で書かれているので、その本は私には読みにくい。",
         "answer": "Written in English, the book is hard for me to read."
       },
       {
-        "id": 96,
+        "id": 95,
         "text": "疲れ果てていたので、彼はすぐに眠りについた。",
         "answer": "Tired out, he fell asleep right away."
       }
@@ -641,17 +636,17 @@ export const phrases: CategoryGroup[] = [
     "category": "分詞・分詞構文 - having + 過去分詞",
     "items": [
       {
-        "id": 97,
+        "id": 96,
         "text": "宿題を終えたので、私はゲームをして遊んだ。",
         "answer": "Having finished my homework, I played video games."
       },
       {
-        "id": 98,
+        "id": 97,
         "text": "カギをなくしてしまったので、私は家に入れなかった。",
         "answer": "Having lost my key, I couldn't enter my house."
       },
       {
-        "id": 99,
+        "id": 98,
         "text": "京都に何度も行ったことがあるので、彼はその町をよく知っている。",
         "answer": "Having visited Kyoto many times, he knows the city well."
       }
@@ -661,17 +656,17 @@ export const phrases: CategoryGroup[] = [
     "category": "分詞・分詞構文 - 独立分詞構文",
     "items": [
       {
-        "id": 100,
+        "id": 99,
         "text": "天気が良ければ、私たちは明日ピクニックに行きます。",
         "answer": "Weather permitting, we will go on a picnic tomorrow."
       },
       {
-        "id": 101,
+        "id": 100,
         "text": "夜が近づくにつれて、気温が急に下がった。",
         "answer": "Night coming on, the temperature dropped suddenly."
       },
       {
-        "id": 102,
+        "id": 101,
         "text": "最後のバスが出てしまったので、私たちは歩いて帰らなければならなかった。",
         "answer": "The last bus having left, we had to walk home."
       }
@@ -681,17 +676,17 @@ export const phrases: CategoryGroup[] = [
     "category": "分詞・分詞構文 - 付帯状況の with",
     "items": [
       {
-        "id": 103,
+        "id": 102,
         "text": "彼は腕を組んでそこに立っていた。",
         "answer": "He was standing there with his arms folded."
       },
       {
-        "id": 104,
+        "id": 103,
         "text": "目を開けたまま眠ることはできない。",
         "answer": "You cannot sleep with your eyes open."
       },
       {
-        "id": 105,
+        "id": 104,
         "text": "彼女は犬を後ろに従えて歩いていた。",
         "answer": "She was walking with her dog following behind her."
       }
@@ -701,17 +696,17 @@ export const phrases: CategoryGroup[] = [
     "category": "分詞・分詞構文 - 分詞構文を使った慣用表現",
     "items": [
       {
-        "id": 106,
+        "id": 105,
         "text": "一般的に言って、日本の電車はとても正確だ。",
         "answer": "Generally speaking, trains in Japan are very punctual."
       },
       {
-        "id": 107,
+        "id": 106,
         "text": "厳密に言うと、その答えは正しくない。",
         "answer": "Strictly speaking, that answer is not correct."
       },
       {
-        "id": 108,
+        "id": 107,
         "text": "彼の表情から判断すると、彼は怒っているようだ。",
         "answer": "Judging from his look, he seems to be angry."
       }
@@ -721,17 +716,17 @@ export const phrases: CategoryGroup[] = [
     "category": "分詞・分詞構文 - have[get] + O + 過去分詞",
     "items": [
       {
-        "id": 109,
+        "id": 108,
         "text": "私は昨日、髪を切ってもらった。",
         "answer": "I had my hair cut yesterday."
       },
       {
-        "id": 110,
+        "id": 109,
         "text": "彼は電車の中で財布を盗まれた。",
         "answer": "He had his wallet stolen on the train."
       },
       {
-        "id": 111,
+        "id": 110,
         "text": "来週までにこのレポートを終わらせなければならない。",
         "answer": "I have to get this report finished by next week."
       }
@@ -741,17 +736,17 @@ export const phrases: CategoryGroup[] = [
     "category": "動名詞 - 動詞、前置詞、句動詞の目的語として",
     "items": [
       {
-        "id": 112,
+        "id": 111,
         "text": "彼女は新しい言語を学ぶことを楽しんでいる。",
         "answer": "She enjoys learning new languages."
       },
       {
-        "id": 113,
+        "id": 112,
         "text": "彼は早起きすることに慣れている。",
         "answer": "He is used to getting up early."
       },
       {
-        "id": 114,
+        "id": 113,
         "text": "彼はついにタバコをやめた。",
         "answer": "He finally gave up smoking."
       }
@@ -761,17 +756,17 @@ export const phrases: CategoryGroup[] = [
     "category": "動名詞 - 動名詞の否定・受動態",
     "items": [
       {
-        "id": 115,
+        "id": 114,
         "text": "私は会議に出席しなかったことを謝った。",
         "answer": "I apologized for not attending the meeting."
       },
       {
-        "id": 116,
+        "id": 115,
         "text": "私は人前で笑われるのが嫌いだ。",
         "answer": "I hate being laughed at in public."
       },
       {
-        "id": 117,
+        "id": 116,
         "text": "彼女は子ども扱いされるのが好きではない。",
         "answer": "She doesn't like being treated like a child."
       }
@@ -781,17 +776,17 @@ export const phrases: CategoryGroup[] = [
     "category": "動名詞 - 動名詞の意味上の主語",
     "items": [
       {
-        "id": 118,
+        "id": 117,
         "text": "私がここでタバコを吸っても構いませんか。",
         "answer": "Do you mind my smoking here?"
       },
       {
-        "id": 119,
+        "id": 118,
         "text": "みんな彼がパーティーに来るのを楽しみにしている。",
         "answer": "Everyone is looking forward to his coming to the party."
       },
       {
-        "id": 120,
+        "id": 119,
         "text": "私はトムがそのテストに合格したことを誇りに思っている。",
         "answer": "I am proud of Tom's passing the test."
       }
@@ -801,17 +796,17 @@ export const phrases: CategoryGroup[] = [
     "category": "動名詞 - having + 過去分詞（完了動名詞）",
     "items": [
       {
-        "id": 121,
+        "id": 120,
         "text": "彼は以前その映画を見たことを覚えていた。",
         "answer": "He remembered having seen the movie before."
       },
       {
-        "id": 122,
+        "id": 121,
         "text": "彼は子どものころに嘘をついたことを後悔している。",
         "answer": "He regrets having told a lie when he was a child."
       },
       {
-        "id": 123,
+        "id": 122,
         "text": "彼女は会議に遅れたことを恥ずかしく思っている。",
         "answer": "She is ashamed of having been late for the meeting."
       }
@@ -821,19 +816,24 @@ export const phrases: CategoryGroup[] = [
     "category": "動名詞 - prevent[stop、keep など] + O + from ～ing",
     "items": [
       {
-        "id": 124,
+        "id": 123,
         "text": "大雨のせいで、私たちは外出できなかった。",
         "answer": "The heavy rain prevented us from going out."
       },
       {
-        "id": 125,
+        "id": 124,
         "text": "病気のせいで、彼は試合に出られなかった。",
         "answer": "Illness kept him from playing in the game."
       },
       {
-        "id": 126,
+        "id": 125,
         "text": "大きな音がして、昨夜は眠れなかった。",
         "answer": "The loud noise stopped me from sleeping last night."
+      },
+      {
+        "id": 126,
+        "text": "大雪のため、私たちは空港に着けなかった。",
+        "answer": "The heavy snow prevented us from reaching the airport."
       }
     ]
   },
@@ -994,11 +994,6 @@ export const phrases: CategoryGroup[] = [
         "id": 150,
         "text": "もし私があなたの立場だったら、その申し出を受け入れるだろう。",
         "answer": "Were I in your shoes, I would accept the offer."
-      },
-      {
-        "id": 151,
-        "text": "万一何か問題が起きたら、すぐにお知らせください。",
-        "answer": "Should any problem occur, please let me know right away."
       }
     ]
   },
@@ -1006,17 +1001,17 @@ export const phrases: CategoryGroup[] = [
     "category": "仮定法 - as if[though]",
     "items": [
       {
-        "id": 152,
+        "id": 151,
         "text": "彼はまるで社長であるかのように振る舞う。",
         "answer": "He acts as if he were the president."
       },
       {
-        "id": 153,
+        "id": 152,
         "text": "彼女はまるで幽霊を見たかのように青ざめていた。",
         "answer": "She looked pale as if she had seen a ghost."
       },
       {
-        "id": 154,
+        "id": 153,
         "text": "彼はまるで何も起きなかったかのように話し続けた。",
         "answer": "He kept talking as though nothing had happened."
       }
@@ -1026,17 +1021,17 @@ export const phrases: CategoryGroup[] = [
     "category": "仮定法 - if 節の代用",
     "items": [
       {
-        "id": 155,
+        "id": 154,
         "text": "君の助けがなかったら、この仕事を終えられなかっただろう。",
         "answer": "Without your help, I couldn't have finished this job."
       },
       {
-        "id": 156,
+        "id": 155,
         "text": "彼があんなふうに話すのを聞くと、先生だと思うだろう。",
         "answer": "To hear him talk like that, you would think he was a teacher."
       },
       {
-        "id": 157,
+        "id": 156,
         "text": "10分早ければ、そのバスに乗れたのに。",
         "answer": "Ten minutes earlier, you could have caught the bus."
       }
@@ -1045,6 +1040,11 @@ export const phrases: CategoryGroup[] = [
   {
     "category": "仮定法 - 仮定法現在",
     "items": [
+      {
+        "id": 157,
+        "text": "すべての生徒がルールを守ることが大切だと思う。",
+        "answer": "I think it important that every student follow the rules."
+      },
       {
         "id": 158,
         "text": "医者は彼がすぐに入院することを勧めた。",
@@ -1063,60 +1063,40 @@ export const phrases: CategoryGroup[] = [
     ]
   },
   {
-    "category": "仮定法 - as[so] far as ～ / as[so] long as ～",
+    "category": "完了形 - 過去完了形・未来完了形",
     "items": [
       {
         "id": 161,
-        "text": "私が知る限り、彼は来週東京にいます。",
-        "answer": "As far as I know, he will be in Tokyo next week."
-      },
-      {
-        "id": 162,
-        "text": "私の覚えている限りでは、彼は一度も遅刻したことがない。",
-        "answer": "As far as I remember, he has never been late."
-      },
-      {
-        "id": 163,
-        "text": "ルールを守る限り、この部屋を使ってもいいですよ。",
-        "answer": "As long as you follow the rules, you may use this room."
-      }
-    ]
-  },
-  {
-    "category": "「時」を表す構文 - 過去完了形・未来完了形",
-    "items": [
-      {
-        "id": 164,
         "text": "私が駅に着いたとき、電車はすでに出発していた。",
         "answer": "The train had already left when I arrived at the station."
       },
       {
-        "id": 165,
+        "id": 162,
         "text": "来月で東京に住んで5年になる。",
         "answer": "I will have lived in Tokyo for five years next month."
       },
       {
-        "id": 166,
+        "id": 163,
         "text": "午後5時までには、私はこの宿題を終えているだろう。",
         "answer": "I will have finished this homework by 5 p.m."
       }
     ]
   },
   {
-    "category": "「時」を表す構文 - 受動態の進行形 / be being + 形容詞",
+    "category": "進行形 - 受動態の進行形 / be being + 形容詞",
     "items": [
       {
-        "id": 167,
+        "id": 164,
         "text": "その橋は今修理されているところです。",
         "answer": "The bridge is being repaired now."
       },
       {
-        "id": 168,
+        "id": 165,
         "text": "駅の近くに新しい病院が今建てられているところです。",
         "answer": "A new hospital is being built near the station now."
       },
       {
-        "id": 169,
+        "id": 166,
         "text": "今日は彼は妙に親切だ（いつもと違って親切に振る舞っている）。",
         "answer": "He is being unusually kind today."
       }
@@ -1126,17 +1106,17 @@ export const phrases: CategoryGroup[] = [
     "category": "「時」を表す構文 - It is not until ～ that … / It won't be long before ～ / It has been[It is] ～ since …",
     "items": [
       {
-        "id": 170,
+        "id": 167,
         "text": "病気になって初めて、健康の大切さに気づく。",
         "answer": "It is not until we get sick that we realize the importance of health."
       },
       {
-        "id": 171,
+        "id": 168,
         "text": "まもなく春がやってくるだろう。",
         "answer": "It won't be long before spring comes."
       },
       {
-        "id": 172,
+        "id": 169,
         "text": "最後に彼に会ってから3年になる。",
         "answer": "It has been three years since I last saw him."
       }
@@ -1146,77 +1126,62 @@ export const phrases: CategoryGroup[] = [
     "category": "「時」を表す構文 - hardly ～ when … / no sooner ～ than … / as soon as",
     "items": [
       {
-        "id": 173,
+        "id": 170,
         "text": "家に着くか着かないかのうちに、雨が降り始めた。",
         "answer": "I had hardly got home when it began to rain."
       },
       {
-        "id": 174,
+        "id": 171,
         "text": "私が目を閉じるやいなや、目覚まし時計が鳴った。",
         "answer": "As soon as I closed my eyes, the alarm clock rang."
       },
       {
-        "id": 175,
+        "id": 172,
         "text": "彼は席に着くやいなや、眠ってしまった。",
         "answer": "No sooner had he sat down than he fell asleep."
       }
     ]
   },
   {
-    "category": "「時」を表す構文 - the moment (that) … / the instant (that) …",
+    "category": "「時」を表す構文 - the moment / the instant / once",
     "items": [
       {
-        "id": 176,
+        "id": 173,
         "text": "彼の顔を見た瞬間、何か悪いことが起きたと分かった。",
         "answer": "The moment I saw his face, I knew something bad had happened."
       },
       {
-        "id": 177,
+        "id": 174,
         "text": "家に着いた瞬間、電話が鳴り始めた。",
         "answer": "The instant I got home, the phone started ringing."
       },
       {
-        "id": 178,
+        "id": 175,
         "text": "彼はそのニュースを聞いた瞬間、飛び上がった。",
         "answer": "He jumped up the moment he heard the news."
-      }
-    ]
-  },
-  {
-    "category": "「時」を表す構文 - once … / now that …",
-    "items": [
+      },
       {
-        "id": 179,
+        "id": 176,
         "text": "一度約束したら、それを守らなければならない。",
         "answer": "Once you make a promise, you must keep it."
-      },
-      {
-        "id": 180,
-        "text": "もう夏休みなので、どこかへ旅行しよう。",
-        "answer": "Now that summer vacation is here, let's travel somewhere."
-      },
-      {
-        "id": 181,
-        "text": "試験が終わった今、少しゆっくり休もう。",
-        "answer": "Now that the exam is over, let's take a good rest."
       }
     ]
   },
   {
-    "category": "比較 - ～ times as … as / ～ times + 比較級 + than",
+    "category": "比較 - 倍数表現（～ times / twice + as … as）",
     "items": [
       {
-        "id": 182,
+        "id": 177,
         "text": "この川はあの川の3倍の長さがある。",
         "answer": "This river is three times as long as that one."
       },
       {
-        "id": 183,
+        "id": 178,
         "text": "この箱はあの箱の4倍の重さがある。",
         "answer": "This box is four times as heavy as that one."
       },
       {
-        "id": 184,
+        "id": 179,
         "text": "この部屋は前の部屋より2倍広い。",
         "answer": "This room is twice as large as the previous one."
       }
@@ -1226,17 +1191,17 @@ export const phrases: CategoryGroup[] = [
     "category": "比較 - no more than ～ / no less than ～",
     "items": [
       {
-        "id": 185,
+        "id": 180,
         "text": "彼は財布にたった500円しか持っていなかった。",
         "answer": "He had no more than 500 yen in his wallet."
       },
       {
-        "id": 186,
+        "id": 181,
         "text": "そのバッグはたった1,000円しかしなかった。",
         "answer": "The bag cost no more than 1,000 yen."
       },
       {
-        "id": 187,
+        "id": 182,
         "text": "そのテストには50人もの生徒が参加した。",
         "answer": "No less than 50 students took the test."
       }
@@ -1246,17 +1211,17 @@ export const phrases: CategoryGroup[] = [
     "category": "比較 - no more ～ than … / no less ～ than …",
     "items": [
       {
-        "id": 188,
+        "id": 183,
         "text": "クジラが魚でないのと同様に、コウモリも鳥ではない。",
         "answer": "A bat is no more a bird than a whale is a fish."
       },
       {
-        "id": 189,
+        "id": 184,
         "text": "私が英語を話せないのは、君がフランス語を話せないのと同じだ。",
         "answer": "I can no more speak English than you can speak French."
       },
       {
-        "id": 190,
+        "id": 185,
         "text": "健康は富に劣らず大切だ。",
         "answer": "Health is no less important than wealth."
       }
@@ -1266,37 +1231,32 @@ export const phrases: CategoryGroup[] = [
     "category": "比較 - the + 比較級 ～, the + 比較級 …",
     "items": [
       {
-        "id": 191,
+        "id": 186,
         "text": "高く登れば登るほど、気温は下がる。",
         "answer": "The higher we climb, the colder it gets."
       },
       {
-        "id": 192,
+        "id": 187,
         "text": "本を読めば読むほど、新しいことを学べる。",
         "answer": "The more books you read, the more new things you learn."
       },
       {
-        "id": 193,
+        "id": 188,
         "text": "早ければ早いほどよい。",
         "answer": "The sooner, the better."
       }
     ]
   },
   {
-    "category": "比較 - 譲歩を表す最上級 / 最上級 (that) S have ever + 過去分詞",
+    "category": "比較 - 最上級 (that) S have ever + 過去分詞",
     "items": [
       {
-        "id": 194,
-        "text": "どんなにお金持ちの人でも、時間は買えない。",
-        "answer": "No matter how rich you are, you can't buy time."
-      },
-      {
-        "id": 195,
+        "id": 189,
         "text": "これは私がこれまで読んだ中で一番面白い本だ。",
         "answer": "This is the most interesting book I have ever read."
       },
       {
-        "id": 196,
+        "id": 190,
         "text": "ここは私が今まで訪れた中で一番美しい町だ。",
         "answer": "This is the most beautiful town I have ever visited."
       }
@@ -1306,19 +1266,44 @@ export const phrases: CategoryGroup[] = [
     "category": "接続詞 - 命令文 + and / 命令文 + or[otherwise]",
     "items": [
       {
-        "id": 197,
+        "id": 191,
         "text": "一生懸命勉強しなさい、そうすれば試験に受かりますよ。",
         "answer": "Study hard, and you will pass the exam."
       },
       {
-        "id": 198,
+        "id": 192,
         "text": "今すぐ出発しなさい、さもなければ電車に遅れますよ。",
         "answer": "Leave right now, or you will miss the train."
       },
       {
-        "id": 199,
+        "id": 193,
         "text": "毎日水をやりなさい、そうしないと花は枯れてしまいますよ。",
         "answer": "Water the flowers every day, or they will die."
+      }
+    ]
+  },
+  {
+    "category": "接続詞 - 条件の if / as long as と範囲を示す as far as",
+    "items": [
+      {
+        "id": 194,
+        "text": "万一何か問題が起きたら、すぐにお知らせください。",
+        "answer": " If anything goes wrong, please let me know immediately."
+      },
+      {
+        "id": 195,
+        "text": "私が知る限り、彼は来週東京にいます。",
+        "answer": "As far as I know, he will be in Tokyo next week."
+      },
+      {
+        "id": 196,
+        "text": "私の覚えている限りでは、彼は一度も遅刻したことがない。",
+        "answer": "As far as I remember, he has never been late."
+      },
+      {
+        "id": 197,
+        "text": "ルールを守る限り、この部屋を使ってもいいですよ。",
+        "answer": "As long as you follow the rules, you may use this room."
       }
     ]
   },
@@ -1326,34 +1311,49 @@ export const phrases: CategoryGroup[] = [
     "category": "接続詞 - so ～ that … / S is such that …",
     "items": [
       {
-        "id": 200,
+        "id": 198,
         "text": "彼女はとても疲れていたので、一歩も歩けなかった。",
         "answer": "She was so tired that she couldn't walk another step."
       },
       {
-        "id": 201,
+        "id": 199,
         "text": "彼はとても速く走ったので、誰も追いつけなかった。",
         "answer": "He ran so fast that nobody could catch up with him."
       },
       {
-        "id": 202,
+        "id": 200,
         "text": "その被害は言葉で言い表せないほどだった。",
         "answer": "The damage was such that words could not describe it."
       }
     ]
   },
   {
-    "category": "接続詞 - ～ so that … / ～, so (that) …",
+    "category": "接続詞 - 目的を表す so that",
     "items": [
       {
-        "id": 203,
-        "text": "みんなに聞こえるように、彼は大きな声で話した。",
+        "id": 201,
+        "text": "彼は皆に聞こえるように大きな声で話した。",
         "answer": "He spoke loudly so that everyone could hear him."
       },
       {
-        "id": 204,
+        "id": 202,
         "text": "電車に間に合うように、私は走った。",
         "answer": "I ran so that I could catch the train."
+      }
+    ]
+  },
+  {
+    "category": "接続詞 - 理由の now that / 結果の so",
+    "items": [
+      {
+        "id": 203,
+        "text": "もう夏休みなので、どこかへ旅行しよう。",
+        "answer": "Now that summer vacation is here, let's travel somewhere."
+      },
+      {
+        "id": 204,
+        "text": "試験が終わった今、少しゆっくり休もう。",
+        "answer": "Now that the exam is over, let's take a good rest."
       },
       {
         "id": 205,
@@ -1473,7 +1473,7 @@ export const phrases: CategoryGroup[] = [
       {
         "id": 222,
         "text": "私の友人のうち、その映画を見た人は一人もいなかった。",
-        "answer": "None of my friends had seen the movie."
+        "answer": "None of my friends saw the movie."
       },
       {
         "id": 223,
@@ -1592,16 +1592,21 @@ export const phrases: CategoryGroup[] = [
     "items": [
       {
         "id": 240,
+        "text": "どんなにお金持ちの人でも、時間は買えない。",
+        "answer": "No matter how rich you are, you can't buy time."
+      },
+      {
+        "id": 241,
         "text": "何が起こっても、あきらめないで。",
         "answer": "No matter what happens, don't give up."
       },
       {
-        "id": 241,
+        "id": 242,
         "text": "どんなに遅くても、帰ったら電話してください。",
         "answer": "No matter how late it is, please call me when you get home."
       },
       {
-        "id": 242,
+        "id": 243,
         "text": "どこへ行っても、同じような店が見つかる。",
         "answer": "No matter where you go, you will find similar shops."
       }
@@ -1611,34 +1616,29 @@ export const phrases: CategoryGroup[] = [
     "category": "その他 - some ～, others … など",
     "items": [
       {
-        "id": 243,
+        "id": 244,
         "text": "サッカーが好きな人もいれば、野球が好きな人もいる。",
         "answer": "Some people like soccer, and others like baseball."
       },
       {
-        "id": 244,
+        "id": 245,
         "text": "バスで通う生徒もいれば、自転車で通う生徒もいる。",
         "answer": "Some students go to school by bus, and others by bike."
       },
       {
-        "id": 245,
+        "id": 246,
         "text": "1つは赤で、もう1つは青だ。",
         "answer": "One is red, and the other is blue."
       }
     ]
   },
   {
-    "category": "その他 - 無生物主語",
+    "category": "無生物主語 - make / help",
     "items": [
       {
-        "id": 246,
+        "id": 247,
         "text": "この薬を飲めば気分が良くなりますよ。",
         "answer": "This medicine will make you feel better."
-      },
-      {
-        "id": 247,
-        "text": "大雪のため、私たちは空港に着けなかった。",
-        "answer": "The heavy snow prevented us from reaching the airport."
       },
       {
         "id": 248,
