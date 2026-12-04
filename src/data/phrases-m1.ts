@@ -127,8 +127,8 @@ export const phrases: CategoryGroup[] = [
       },
       {
         "id": 19,
-        "text": "彼が怒ったのも当然だと思う。",
-        "answer": "I think it natural that he got angry."
+        "text": "彼が怒ったのも当然だ(理解できる)と思う。",
+        "answer": " I think it's understandable that he got angry."
       }
     ]
   },
@@ -1472,7 +1472,7 @@ export const phrases: CategoryGroup[] = [
       },
       {
         "id": 222,
-        "text": "私の友人のうち、その映画を見た人は一人もいなかった。",
+        "text": "私の友人は誰もその映画を見なかった。",
         "answer": "None of my friends saw the movie."
       },
       {
