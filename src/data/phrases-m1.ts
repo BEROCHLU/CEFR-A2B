@@ -313,7 +313,7 @@ export const phrases: CategoryGroup[] = [
       {
         "id": 47,
         "text": "このような本は初心者にとても役立つ。",
-        "answer": "Such books as this are very useful for beginners."
+        "answer": "Such a book is very useful for beginners."
       },
       {
         "id": 48,

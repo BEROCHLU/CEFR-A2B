@@ -1,4 +1,14 @@
 import { getSpeechRecognition, abortRecognition, recognitionErrorMessage } from './utils/speechRecognition';
+import {
+  buildShareUrl,
+  copyTextToClipboard,
+  decodeImportedProgress,
+  encodeCompactProgress,
+  exportProgressText,
+  type DecodedImportData,
+  type ProgressSnapshot,
+} from './utils/progressShare';
+import QRCode from 'qrcode';
 import { marked } from 'marked';
 import { phrases as u3StandardPhrases } from './data/phrases-u3';
 import { phrases as u3ExtraPhrases } from './data/phrases-u3-extra';
@@ -106,18 +116,26 @@ class TrainerState {
     return this.getActiveDatasetConfig().data;
   }
 
-  getDatasetStorageKey(kind: 'completed' | 'bookmarks'): string {
-    const version = this.activeDatasetKey === 'm1' ? 2 : 1;
-    return `cefr_a2b_${kind}_${this.activeDatasetKey}_v${version}`;
+  getDatasetStorageKeyFor(datasetKey: string, kind: 'completed' | 'bookmarks'): string {
+    const version = datasetKey === 'm1' ? 2 : 1;
+    return `cefr_a2b_${kind}_${datasetKey}_v${version}`;
   }
 
-  loadDatasetItems<T>(kind: 'completed' | 'bookmarks'): T[] {
+  getDatasetStorageKey(kind: 'completed' | 'bookmarks'): string {
+    return this.getDatasetStorageKeyFor(this.activeDatasetKey, kind);
+  }
+
+  loadDatasetItemsFor<T>(datasetKey: string, kind: 'completed' | 'bookmarks'): T[] {
     try {
-      const saved = localStorage.getItem(this.getDatasetStorageKey(kind));
+      const saved = localStorage.getItem(this.getDatasetStorageKeyFor(datasetKey, kind));
       return saved === null ? [] : JSON.parse(saved);
     } catch {
       return [];
     }
+  }
+
+  loadDatasetItems<T>(kind: 'completed' | 'bookmarks'): T[] {
+    return this.loadDatasetItemsFor<T>(this.activeDatasetKey, kind);
   }
 
   loadProgress(): number[] {
@@ -199,6 +217,65 @@ class TrainerState {
     this.qaHistory = [];
     this.lastQaResponseId = null;
   }
+
+  exportAllSnapshot(): ProgressSnapshot {
+    const completedByDataset: Record<string, number[]> = {};
+    const bookmarksByDataset: Record<string, BookmarkItem[]> = {};
+
+    for (const key of Object.keys(DATASET_CONFIG)) {
+      completedByDataset[key] =
+        key === this.activeDatasetKey
+          ? [...this.completedIds]
+          : this.loadDatasetItemsFor<number>(key, 'completed');
+      bookmarksByDataset[key] =
+        key === this.activeDatasetKey
+          ? [...this.bookmarks]
+          : this.loadDatasetItemsFor<BookmarkItem>(key, 'bookmarks');
+    }
+
+    return {
+      activeDataset: this.activeDatasetKey,
+      completedByDataset,
+      bookmarksByDataset,
+    };
+  }
+
+  applyImportedData(imported: DecodedImportData): void {
+    for (const key of Object.keys(DATASET_CONFIG)) {
+      try {
+        const completedList = imported.completedByDataset[key] || [];
+        localStorage.setItem(
+          this.getDatasetStorageKeyFor(key, 'completed'),
+          JSON.stringify(completedList)
+        );
+        if (imported.bookmarksByDataset) {
+          const bookmarkList = imported.bookmarksByDataset[key] || [];
+          localStorage.setItem(
+            this.getDatasetStorageKeyFor(key, 'bookmarks'),
+            JSON.stringify(bookmarkList)
+          );
+        }
+      } catch (e) {
+        console.error(`Failed to save imported data for ${key}`, e);
+      }
+    }
+
+    if (DATASET_CONFIG[imported.activeDataset]) {
+      this.activeDatasetKey = imported.activeDataset;
+      this.saveActiveDatasetKey();
+    }
+
+    this.completedIds = new Set(this.loadProgress());
+    this.bookmarks = this.loadBookmarks();
+    this.clusterCategory = null;
+    this.clusterRemaining = 0;
+    this.currentQuestion = null;
+    this.previousQuestion = null;
+    this.isPassed = false;
+    this.lastEvaluation = null;
+    this.qaHistory = [];
+    this.lastQaResponseId = null;
+  }
 }
 
 const state = new TrainerState();
@@ -255,6 +332,19 @@ const elBookmarkModalBody = document.getElementById('bookmark-modal-body') as HT
 
 const elBtnBookmarkModalClose = document.getElementById('btn-bookmark-modal-close') as HTMLButtonElement;
 const elBtnClearBookmarks = document.getElementById('btn-clear-bookmarks') as HTMLButtonElement;
+
+const elBtnOpenShare = document.getElementById('btn-open-share') as HTMLButtonElement | null;
+const elShareModal = document.getElementById('share-modal') as HTMLElement | null;
+const elShareModalSummary = document.getElementById('share-modal-summary') as HTMLElement | null;
+const elBtnShareModalClose = document.getElementById('btn-share-modal-close') as HTMLButtonElement | null;
+const elShareQrContainer = document.getElementById('share-qr-container') as HTMLElement | null;
+const elBtnCopyBackupCode = document.getElementById('btn-copy-backup-code') as HTMLButtonElement | null;
+const elShareImportInput = document.getElementById('share-import-input') as HTMLTextAreaElement | null;
+const elBtnImportProgress = document.getElementById('btn-import-progress') as HTMLButtonElement | null;
+const elToast = document.getElementById('toast') as HTMLElement | null;
+
+let toastTimer: number | null = null;
+let shareRenderVersion = 0;
 
 const BOOKMARK_ICON_SVG = `<svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
 let bookmarkRenderVersion = 0;
@@ -1382,6 +1472,9 @@ document.addEventListener('keydown', (e) => {
     if (!elBookmarkModal.classList.contains('hidden')) {
       closeBookmarkModal();
     }
+    if (elShareModal && !elShareModal.classList.contains('hidden')) {
+      closeShareModal();
+    }
   }
 });
 
@@ -1460,10 +1553,183 @@ function initDatasetSelect(): void {
   });
 }
 
+// ========================================================
+// 進捗共有・復元モーダル & URL自動インポート
+// ========================================================
+function showToast(message: string): void {
+  if (!elToast) return;
+  if (toastTimer !== null) {
+    window.clearTimeout(toastTimer);
+  }
+  elToast.textContent = message;
+  elToast.classList.remove('hidden');
+  toastTimer = window.setTimeout(() => {
+    toastTimer = null;
+    elToast.classList.add('hidden');
+  }, 2600);
+}
+
+function getAllDatasetTotalQuestionsCount(): number {
+  return Object.values(DATASET_CONFIG).reduce(
+    (sum, cfg) => sum + cfg.data.reduce((catSum, cat) => catSum + cat.items.length, 0),
+    0
+  );
+}
+
+function applyImportedWithConfirm(decoded: DecodedImportData, successToast: string): boolean {
+  const sourceLabel = decoded.source === 'qr' ? 'QRコード' : '進捗コード';
+  const datasetName = DATASET_CONFIG[decoded.activeDataset]?.name || decoded.activeDataset;
+  const bookmarkNote = decoded.bookmarksByDataset
+    ? `\n・ブックマーク: ${decoded.totalBookmarkCount}件（現在のブックマークも上書きされます）`
+    : '\n（※ 現在のQ&Aブックマークはそのまま保持されます）';
+
+  const confirmed = confirm(
+    `📥 ${sourceLabel}から学習データを復元しますか？\n\n` +
+      `・クリア済み問題: 計 ${decoded.totalCompletedCount}問\n` +
+      `・開始問題セット: ${datasetName}${bookmarkNote}\n\n` +
+      `※ 現在の端末の学習進捗は上書きされます。`
+  );
+  if (!confirmed) return false;
+
+  state.applyImportedData(decoded);
+  if (elDatasetSelect) {
+    elDatasetSelect.value = state.activeDatasetKey;
+  }
+  updateProgressUI();
+  updateBookmarkUI();
+  if (!elProgressModal.classList.contains('hidden')) {
+    renderProgressModal();
+  }
+  if (!elBookmarkModal.classList.contains('hidden')) {
+    renderBookmarkModal();
+  }
+  pickNextQuestion();
+  showToast(successToast);
+  return true;
+}
+
+async function openShareModal(): Promise<void> {
+  if (!elShareModal) return;
+  const version = ++shareRenderVersion;
+  const snapshot = state.exportAllSnapshot();
+  const totalQuestions = getAllDatasetTotalQuestionsCount();
+  const totalCleared = Object.values(snapshot.completedByDataset).reduce((sum, ids) => sum + ids.length, 0);
+  const totalBookmarks = Object.values(snapshot.bookmarksByDataset || {}).reduce(
+    (sum, list) => sum + list.length,
+    0
+  );
+
+  if (elShareModalSummary) {
+    elShareModalSummary.textContent = `全セット合計: ${totalCleared} / ${totalQuestions}問 クリア ・ ブックマーク ${totalBookmarks}件`;
+  }
+
+  elShareModal.classList.remove('hidden');
+  elShareModal.setAttribute('aria-hidden', 'false');
+
+  if (elShareQrContainer) {
+    elShareQrContainer.innerHTML = '<span style="color:#475569;font-size:0.8rem;">QR生成中...</span>';
+    try {
+      const compactB64 = encodeCompactProgress(snapshot, DATASET_CONFIG);
+      const shareUrl = buildShareUrl(compactB64);
+      const svg = await QRCode.toString(shareUrl, {
+        type: 'svg',
+        margin: 0,
+        width: 210,
+        errorCorrectionLevel: 'L',
+      });
+      if (version === shareRenderVersion && !elShareModal.classList.contains('hidden')) {
+        elShareQrContainer.innerHTML = svg;
+      }
+    } catch (e) {
+      console.error('QR code generation failed', e);
+      if (version === shareRenderVersion) {
+        elShareQrContainer.innerHTML =
+          '<span style="color:#ef4444;font-size:0.8rem;">QRコードの生成に失敗しました</span>';
+      }
+    }
+  }
+}
+
+function closeShareModal(): void {
+  if (!elShareModal) return;
+  shareRenderVersion++;
+  elShareModal.classList.add('hidden');
+  elShareModal.setAttribute('aria-hidden', 'true');
+}
+
+elBtnOpenShare?.addEventListener('click', () => {
+  closeProgressModal();
+  void openShareModal();
+});
+
+elBtnShareModalClose?.addEventListener('click', closeShareModal);
+elShareModal?.addEventListener('click', (e) => {
+  if (e.target === elShareModal) {
+    closeShareModal();
+  }
+});
+
+elBtnCopyBackupCode?.addEventListener('click', async () => {
+  try {
+    const code = await exportProgressText(state.exportAllSnapshot());
+    const result = await copyTextToClipboard(code);
+    if (result === 'copied') {
+      showToast('進捗コードをコピーしました！');
+    }
+  } catch (e) {
+    console.error('Export backup failed', e);
+    alert('進捗コードの生成に失敗しました。');
+  }
+});
+
+elBtnImportProgress?.addEventListener('click', async () => {
+  if (!elShareImportInput) return;
+  try {
+    const decoded = await decodeImportedProgress(
+      elShareImportInput.value,
+      DATASET_CONFIG,
+      state.activeDatasetKey
+    );
+    if (applyImportedWithConfirm(decoded, '学習データを復元しました！')) {
+      elShareImportInput.value = '';
+      closeShareModal();
+    }
+  } catch (e: any) {
+    alert(e?.message || '復元に失敗しました。正しい進捗コードを入力してください。');
+  }
+});
+
+async function handleUrlImport(): Promise<void> {
+  const rawHash = window.location.hash;
+  const rawSearch = window.location.search;
+  const source = rawHash.includes('import=')
+    ? rawHash
+    : rawSearch.includes('import=')
+      ? rawSearch
+      : '';
+  if (!source) return;
+
+  // Clear the import token from the address bar so reloads do not prompt again
+  const cleanUrl = rawHash.includes('import=')
+    ? `${window.location.pathname}${window.location.search}`
+    : window.location.pathname;
+  window.history.replaceState(null, '', cleanUrl);
+
+  try {
+    const decoded = await decodeImportedProgress(source, DATASET_CONFIG, state.activeDatasetKey, {
+      allowUrl: true,
+    });
+    applyImportedWithConfirm(decoded, 'QRコードから学習進捗データをインポートしました！');
+  } catch (e: any) {
+    console.error('Auto import from URL failed:', e);
+    alert(e?.message || 'URLからの進捗インポートに失敗しました。');
+  }
+}
+
 // 初期化実行
 const elAppVersion = document.getElementById('app-version');
 if (elAppVersion) elAppVersion.textContent = APP_VERSION;
 initDatasetSelect();
-initDatasetSelect();
 updateBookmarkUI();
 pickNextQuestion();
+void handleUrlImport();

@@ -153,7 +153,10 @@
 
       <div class="modal-footer">
         <span class="modal-hint">💡 問題をクリックするとその問題へジャンプします</span>
-        <button id="btn-reset-progress" class="btn-danger-outline">進捗リセット</button>
+        <div class="modal-footer-actions">
+          <button id="btn-open-share" class="btn-outline-primary" type="button">📤 共有・引継ぎ</button>
+          <button id="btn-reset-progress" class="btn-danger-outline" type="button">進捗リセット</button>
+        </div>
       </div>
     </div>
   </div>
@@ -182,6 +185,53 @@
       </div>
     </div>
   </div>
+
+  <!-- Share / Backup Modal -->
+  <div id="share-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card share-modal-card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="share-modal-title" class="modal-title">📤 進捗の共有・復元</h2>
+          <div id="share-modal-summary" class="modal-summary">全問題セットの学習データを引き継ぎます</div>
+        </div>
+        <button id="btn-share-modal-close" class="modal-close" type="button" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <section class="share-section">
+          <h3 class="share-section-title">📱 QRコードで別端末へ引き継ぐ</h3>
+          <p class="share-desc">全データセットのクリア進捗をURLに埋め込んでいます。別端末のカメラ等で読み取ると復元確認が開きます。</p>
+          <div class="share-qr-row">
+            <div id="share-qr-container" class="share-qr-box" aria-label="進捗共有用QRコード"></div>
+          </div>
+        </section>
+
+        <section class="share-section">
+          <h3 class="share-section-title">📋 進捗コードで保存・共有</h3>
+          <p class="share-desc">全データセットのクリア進捗に加えて、保存したQ&amp;Aブックマークも含めて文字列化します。</p>
+          <div class="share-actions">
+            <button id="btn-copy-backup-code" class="btn-secondary share-btn" type="button">📋 進捗コードをコピー</button>
+          </div>
+        </section>
+
+        <section class="share-section">
+          <h3 class="share-section-title">📥 進捗コードから復元する</h3>
+          <p class="share-desc">進捗コードを貼り付けて「復元する」を押してください（現在の進捗に上書きされます）。</p>
+          <textarea
+            id="share-import-input"
+            class="share-textarea"
+            rows="3"
+            placeholder="進捗コードを貼り付け..."
+          ></textarea>
+          <div class="share-actions">
+            <button id="btn-import-progress" class="btn-primary share-btn" type="button">📥 復元する</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

@@ -1300,3 +1300,127 @@ footer {
   color: #64748b;
   user-select: none;
 }
+
+.modal-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-outline-primary {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  background-color: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  color: #93c5fd;
+  border-radius: 6px;
+}
+
+.btn-outline-primary:hover {
+  background-color: rgba(59, 130, 246, 0.24);
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Share / Backup Modal */
+.share-modal-card {
+  max-width: 520px;
+}
+
+.share-section {
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background-color: rgba(15, 23, 42, 0.45);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.share-section-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.share-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.share-qr-row {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.share-qr-box {
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.share-qr-box svg {
+  display: block;
+  width: 210px;
+  height: 210px;
+}
+
+.share-textarea {
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  background-color: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  color: #f8fafc;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.share-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.share-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.share-btn {
+  width: 100%;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  border-radius: 6px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background-color: #10b981;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.toast.hidden {
+  display: none;
+}
