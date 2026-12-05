@@ -1,1673 +1,2285 @@
 import type { CategoryGroup } from '../types';
 
-// CEFR A2-B 英作文 発展フレーズデータ (全251問)
+// CEFR A2-B 英作文 上級1フレーズデータ (全413問)
 export const phrases: CategoryGroup[] = [
   {
-    "category": "it 構文 - It is ～ (for X) to … / It is ～ of X to …",
+    "category": "it 構文_1",
     "items": [
       {
         "id": 1,
-        "text": "毎日英語を練習することは大切だ。",
-        "answer": "It is important to practice English every day."
+        "text": "晴れた日に海岸にいるのは良いものだ。",
+        "answer": "It is nice to be on the beach on a sunny day."
       },
       {
         "id": 2,
-        "text": "彼女がその仕事を引き受けるのは難しいだろう。",
-        "answer": "It will be difficult for her to take on that job."
+        "text": "これらの場所をすべて1日で訪ねるのは可能ですか？",
+        "answer": "Is it possible to visit all of these places in one day?"
       },
       {
         "id": 3,
-        "text": "道案内をしてくれるなんて、彼はとても親切だった。",
-        "answer": "It was very kind of him to show me the way."
-      }
-    ]
-  },
-  {
-    "category": "it 構文 - It is ～ that … / It is ～ whether[if] … / It is ～ what … など",
-    "items": [
+        "text": "数年で外国語がかなり流暢になることは不可能ではない。",
+        "answer": "It is not impossible to be pretty fluent in a foreign language in a few years."
+      },
       {
         "id": 4,
-        "text": "彼が会議に遅れたのは確かだ。",
-        "answer": "It is certain that he was late for the meeting."
+        "text": "彼に会うことはあなたにとってとても重要だ。",
+        "answer": "It is very important for you to meet him."
       },
       {
         "id": 5,
-        "text": "私たちが明日勝てるかどうかは分からない。",
-        "answer": "It is uncertain whether we can win tomorrow."
+        "text": "我々にとって英語が話せることは必要ですか？",
+        "answer": "Is it necessary for us to be able to speak English?"
       },
       {
         "id": 6,
-        "text": "彼が本当に何を求めているのかははっきりしない。",
-        "answer": "It is not clear what he really wants."
-      }
-    ]
-  },
-  {
-    "category": "it 構文 - It seems[appears] that …",
-    "items": [
+        "text": "このホテルに泊まるのはとても快適でしょう。",
+        "answer": "It will be very comfortable to stay at this hotel."
+      },
       {
         "id": 7,
-        "text": "彼女はすでに駅に着いているようだ。",
-        "answer": "It seems that she has already arrived at the station."
+        "text": "はるばる私に会いに来てくれてありがとう。",
+        "answer": "It is nice of you to come all this way to see me."
       },
       {
         "id": 8,
-        "text": "彼はその計画に賛成していないようだ。",
-        "answer": "It appears that he does not agree with the plan."
+        "text": "ドアに鍵をかけ忘れるとは彼は不注意だった。",
+        "answer": "It was careless of him to forget to lock the door."
       },
       {
         "id": 9,
-        "text": "今年は冬が早く来るように思える。",
-        "answer": "It seems that winter is coming early this year."
+        "text": "僕の許可なしに僕の車を使うとは、彼は図々しかった。",
+        "answer": "It was impudent of him to use my car without permission."
+      },
+      {
+        "id": 10,
+        "text": "そんなことをするとは彼は思慮に欠けていた。",
+        "answer": "It was not very thoughtful of him to do such a thing."
       }
     ]
   },
   {
-    "category": "it 構文 - It takes (X) ～ to … / It costs ～ to …",
+    "category": "it 構文_2",
     "items": [
       {
-        "id": 10,
-        "text": "空港からホテルまで電車で30分かかる。",
-        "answer": "It takes 30 minutes to get from the airport to the hotel by train."
-      },
-      {
         "id": 11,
-        "text": "この古い時計を修理するにはかなりお金がかかる。",
-        "answer": "It will cost a lot of money to repair this old watch."
+        "text": "その男性がとても金持ちだというのは本当だ。",
+        "answer": "It is true that the man is very rich."
       },
       {
         "id": 12,
-        "text": "彼が新しい仕事に慣れるのに2か月かかった。",
-        "answer": "It took him two months to get used to his new job."
-      }
-    ]
-  },
-  {
-    "category": "it 構文 - It is said[believed など] that …",
-    "items": [
+        "text": "彼がその出来事について何も知らないのは驚きだ。",
+        "answer": "It is surprising that he does not know anything about the incident."
+      },
       {
         "id": 13,
-        "text": "この店のカレーはとても美味しいと言われている。",
-        "answer": "It is said that the curry at this restaurant is very delicious."
+        "text": "子供たちがこんなに静かなのは変だ。",
+        "answer": "It is strange that the children are so quiet."
       },
       {
         "id": 14,
-        "text": "定期的な運動は健康に良いと信じられている。",
-        "answer": "It is believed that regular exercise is good for your health."
-      }
-    ]
-  },
-  {
-    "category": "it 構文 - find it ～ to …",
-    "items": [
+        "text": "彼がその試験に受かったのは奇跡だ。",
+        "answer": "It is a miracle that he passed the exam."
+      },
       {
         "id": 15,
-        "text": "私は朝早く起きるのが難しいと感じる。",
-        "answer": "I find it difficult to get up early in the morning."
+        "text": "彼が来るかどうかは確かではない。",
+        "answer": "It is not certain whether he will come or not."
       },
       {
         "id": 16,
-        "text": "彼女はオンラインで買い物をするのが便利だと感じている。",
-        "answer": "She finds it convenient to shop online."
+        "text": "その男が生きているかどうかはわかっていない。",
+        "answer": "It is unknown whether the man is alive or not."
       },
       {
         "id": 17,
-        "text": "外国語でジョークを言うのは難しいと私は思う。",
-        "answer": "I find it hard to tell jokes in a foreign language."
-      }
-    ]
-  },
-  {
-    "category": "it 構文 - find[think、feel など] it ～ that …",
-    "items": [
+        "text": "誰が窓を割ったかは明白だ。",
+        "answer": "It is clear who broke the window."
+      },
       {
         "id": 18,
-        "text": "彼が仕事を辞めたと知って驚いた。",
-        "answer": "I found it surprising that he had quit his job."
+        "text": "彼が何を言ったかは重要ではない。",
+        "answer": "It is not important what he said."
       },
       {
         "id": 19,
-        "text": "彼が怒ったのも当然だ(理解できる)と思う。",
-        "answer": " I think it's understandable that he got angry."
+        "text": "その作家がどこで生まれたかは知られていない。",
+        "answer": "It is not known where the writer was born."
+      },
+      {
+        "id": 20,
+        "text": "彼がいつ出発するかははっきりしていない。",
+        "answer": "It is not clear when he will leave."
       }
     ]
   },
   {
-    "category": "it 構文 - 強調構文",
+    "category": "it 構文_3",
     "items": [
       {
-        "id": 20,
-        "text": "私が昨日駅で会ったのはトムだった。",
-        "answer": "It was Tom that I met at the station yesterday."
-      },
-      {
         "id": 21,
-        "text": "窓を割ったのは私の弟だった。",
-        "answer": "It was my younger brother who broke the window."
+        "text": "エレンはスポーツが好きなようだ。",
+        "answer": "It seems that Ellen likes sports."
       },
       {
         "id": 22,
-        "text": "私が財布をなくしたのはこの公園だった。",
-        "answer": "It was in this park that I lost my wallet."
-      }
-    ]
-  },
-  {
-    "category": "関係詞 - 関係詞の継続用法（非制限用法）",
-    "items": [
+        "text": "そのレストランはとても人気があるようだ。",
+        "answer": "It seems that the restaurant is very popular."
+      },
       {
         "id": 23,
-        "text": "私は昨日ケンに会ったが、彼はとても元気そうだった。",
-        "answer": "I met Ken yesterday, who looked very well."
+        "text": "何も問題がないと私には思われる。",
+        "answer": "It seems to me that there is no problem."
       },
       {
         "id": 24,
-        "text": "彼女は東京へ引っ越したのだが、それは私を驚かせた。",
-        "answer": "She moved to Tokyo, which surprised me."
+        "text": "誰にも物事は順調に進んでいると思われた。",
+        "answer": "It seemed to everyone that things were going well."
       },
       {
         "id": 25,
-        "text": "私は京都に行ったことがあるが、そこは美しいお寺で有名だ。",
-        "answer": "I have been to Kyoto, which is famous for its beautiful temples."
-      }
-    ]
-  },
-  {
-    "category": "関係詞 - 継続用法（非制限用法）：some of whom[which] など",
-    "items": [
+        "text": "メアリーはその事実を知っているようではなかった。",
+        "answer": "It didn't seem that Mary knew that fact."
+      },
       {
         "id": 26,
-        "text": "彼には3人の兄がいるが、全員が医者だ。",
-        "answer": "He has three older brothers, all of whom are doctors."
+        "text": "トムは先週そこへ行ったようだ。",
+        "answer": "It seems that Tom went there last week."
       },
       {
         "id": 27,
-        "text": "私は本を5冊買ったが、そのうち2冊は英語で書かれている。",
-        "answer": "I bought five books, two of which are written in English."
+        "text": "昨夜雨が降ったようだ。",
+        "answer": "It seems that it rained last night."
       },
       {
         "id": 28,
-        "text": "クラスには20人の生徒がおり、そのうち何人かは海外出身だ。",
-        "answer": "There are twenty students in the class, some of whom are from abroad."
-      }
-    ]
-  },
-  {
-    "category": "関係詞 - 譲歩を表す whoever / however / whatever",
-    "items": [
+        "text": "彼は長い間日本語を学んでいるようではない。",
+        "answer": "It doesn't seem that he has been learning Japanese for a long time."
+      },
       {
         "id": 29,
-        "text": "誰が来ても、温かく迎えよう。",
-        "answer": "Whoever comes, let's welcome them warmly."
+        "text": "彼らは長い間の知り合いであるようだった。",
+        "answer": "It seemed that they had known each other for a long time."
       },
       {
         "id": 30,
-        "text": "どんなに難しくても、この問題を解かなければならない。",
-        "answer": "However difficult it may be, we have to solve this problem."
-      },
-      {
-        "id": 31,
-        "text": "君が何を選んでも、私は君の決断を応援するよ。",
-        "answer": "Whatever you choose, I will support your decision."
+        "text": "彼は彼女に以前に会ったことがあるようには見えなかった。",
+        "answer": "It didn't seem that he had met her before."
       }
     ]
   },
   {
-    "category": "関係詞 - 関係副詞 where、when、why、how の先行詞を使わない用法",
+    "category": "it 構文_4",
     "items": [
       {
+        "id": 31,
+        "text": "私は仕事に行くのに約1時間かかります。",
+        "answer": "It takes me about an hour to get to work."
+      },
+      {
         "id": 32,
-        "text": "ここが私たちが初めて出会った場所だ。",
-        "answer": "This is where we first met."
+        "text": "あなたはここに来るのにどれくらい時間がかかりましたか？",
+        "answer": "How long did it take you to come here?"
       },
       {
         "id": 33,
-        "text": "日曜日が私が一番リラックスできる時だ。",
-        "answer": "Sunday is when I can relax the most."
+        "text": "これを行う方法を学ぶのに彼は数ヶ月かかるでしょう。",
+        "answer": "It will take him a few months to learn how to do this."
       },
       {
         "id": 34,
-        "text": "これが私がそのスマホを選んだ理由だ。",
-        "answer": "This is why I chose that smartphone."
+        "text": "外国語を学ぶには多くの時間と労力がかかります。",
+        "answer": "It takes a lot of time and effort to learn a foreign language."
       },
       {
         "id": 35,
-        "text": "それが彼が問題を解決した方法だ。",
-        "answer": "That is how he solved the problem."
-      }
-    ]
-  },
-  {
-    "category": "関係詞 - what S be / owe what S be to ～ / A is to B what C is to D.",
-    "items": [
+        "text": "良い弁護士になるには何が必要ですか？",
+        "answer": "What does it take to become a good lawyer?"
+      },
       {
         "id": 36,
-        "text": "今の彼は昔の彼ではない。",
-        "answer": "He is not what he used to be."
+        "text": "あのホテルに泊まるのは1泊10万円かかる。",
+        "answer": "It costs 100,000 yen per night to stay at that hotel."
       },
       {
         "id": 37,
-        "text": "今日の私があるのは両親のおかげだ。",
-        "answer": "I owe what I am today to my parents."
+        "text": "私はタクシーでそこに行くのに3万円かかりました。",
+        "answer": "It cost me 30,000 yen to get there by taxi."
       },
       {
         "id": 38,
-        "text": "読書と心の関係は、食事と体の関係と同じだ。",
-        "answer": "Reading is to the mind what food is to the body."
-      }
-    ]
-  },
-  {
-    "category": "関係詞 - 関係形容詞",
-    "items": [
+        "text": "盲導犬を育てるには多額の費用がかかります。",
+        "answer": "It costs a lot of money to train a guide dog."
+      },
       {
         "id": 39,
-        "text": "私は持っていたわずかなお金をすべて使った。",
-        "answer": "I spent what little money I had."
+        "text": "あなたは車を修理してもらうのにどれくらいの費用がかかりましたか？",
+        "answer": "How much did it cost you to have your car repaired?"
       },
       {
         "id": 40,
-        "text": "雨が降り始め、そのせいで私たちは家にいなければならなかった。",
-        "answer": "It began to rain, so we had to stay home. "
-      },
-      {
-        "id": 41,
-        "text": "私は持っていた数少ない本をすべて売った。",
-        "answer": "I sold what few books I had."
+        "text": "その冒険をするのに彼はもう少しで命を失うところだった。",
+        "answer": "It almost cost him his life to undertake that adventure."
       }
     ]
   },
   {
-    "category": "関係詞 - 関係代名詞 what を使った表現",
+    "category": "it 構文_5",
     "items": [
       {
+        "id": 41,
+        "text": "彼は世界で最も偉大な作家の一人と言われている。",
+        "answer": "It is said that he is one of the greatest writers in the world."
+      },
+      {
         "id": 42,
-        "text": "彼はいわゆる「働き者」だ。",
-        "answer": "He is what is called a hard worker."
+        "text": "その男性は村に50年住んでいると言われている。",
+        "answer": "It is said that the man has lived in the village for 50 years."
       },
       {
         "id": 43,
-        "text": "悪いことに、帰りの電車に乗り遅れてしまった。",
-        "answer": "What was worse, I missed the train home."
+        "text": "日本人は集団志向だとよく言われる。",
+        "answer": "It is often said that the Japanese are group-oriented."
       },
       {
         "id": 44,
-        "text": "さらに良いことに、入場料は無料だった。",
-        "answer": "What was better, admission was free."
-      }
-    ]
-  },
-  {
-    "category": "関係詞 - the same ～ as[that] … / such ～ as … / as is often the case with ～",
-    "items": [
+        "text": "その当時その病気は治らないと考えられていた。",
+        "answer": "In those days, it was thought that the disease was incurable."
+      },
       {
         "id": 45,
-        "text": "私は昨日なくしたのと同型の時計を買った。",
-        "answer": "I bought the same watch as I lost yesterday."
+        "text": "一般的に犬は飼い主に忠実であると考えられている。",
+        "answer": "It is generally thought that dogs are loyal to their owners."
       },
       {
         "id": 46,
-        "text": "これは私が探していたまさにその本だ。",
-        "answer": "This is exactly the book I was looking for."
+        "text": "かつて地球は平たいと信じられていた。",
+        "answer": "It was once believed that the earth was flat."
       },
       {
         "id": 47,
-        "text": "このような本は初心者にとても役立つ。",
-        "answer": "Such a book is very useful for beginners."
+        "text": "そのプロジェクトは3ヶ月で完遂されるだろうと予想されていた。",
+        "answer": "It was expected that the project would be completed in three months."
       },
       {
         "id": 48,
-        "text": "若い人にありがちだが、彼はすぐに行動した。",
-        "answer": "As is often the case with young people, he acted quickly."
-      }
-    ]
-  },
-  {
-    "category": "関係詞 - but / than",
-    "items": [
+        "text": "ここには以前湖があったことが知られている。",
+        "answer": "It is known that there used to be a lake here."
+      },
       {
         "id": 49,
-        "text": "失敗しない人はいない。",
-        "answer": "There is no one but makes mistakes."
+        "text": "宇宙はビッグバンで始まったと信じられている。",
+        "answer": "It is believed that the universe began with the Big Bang."
       },
       {
         "id": 50,
-        "text": "必要以上にたくさんのお金を使ってはいけない。",
-        "answer": "Don't spend more money than is necessary."
-      },
-      {
-        "id": 51,
-        "text": "子どもを愛さない親はいない。",
-        "answer": "There is no parent but loves their children."
+        "text": "その行方不明の子供は自宅近くで見つかったと報じられた。",
+        "answer": "It was reported that the missing child had been found near his house."
       }
     ]
   },
   {
-    "category": "助動詞 - had better / ought to / would rather",
+    "category": "it 構文_6",
     "items": [
       {
+        "id": 51,
+        "text": "私は歴史を勉強することが面白いとわかった。",
+        "answer": "I found it interesting to study history."
+      },
+      {
         "id": 52,
-        "text": "雨が降りそうなので、傘を持っていったほうがいい。",
-        "answer": "It looks like rain, so you had better take an umbrella."
+        "text": "あなたはここで働くことが楽しいと思いますか？",
+        "answer": "Do you find it fun to work here?"
       },
       {
         "id": 53,
-        "text": "私たちは約束を守るべきだ。",
-        "answer": "We ought to keep our promises."
+        "text": "彼女は日本語を学ぶことを難しいと感じなかった。",
+        "answer": "She didn't find it difficult to learn Japanese."
       },
       {
         "id": 54,
-        "text": "今日は外食するより家で料理したい。",
-        "answer": "I would rather cook at home than eat out today."
-      }
-    ]
-  },
-  {
-    "category": "助動詞 - 助動詞 + have + 過去分詞",
-    "items": [
+        "text": "あなたはこのホテルに泊まることが快適であるとわかるでしょう。",
+        "answer": "You will find it comfortable to stay at this hotel."
+      },
       {
         "id": 55,
-        "text": "彼女は道に迷ったのかもしれない。",
-        "answer": "She may have lost her way."
+        "text": "私は何事においても全力を尽くすことが大切であると思う。",
+        "answer": "I think it important to do my best in everything."
       },
       {
         "id": 56,
-        "text": "もっと早く出発するべきだったのに。",
-        "answer": "We should have left earlier."
+        "text": "彼はその問題について考えないことは不可能だと思った。",
+        "answer": "He thought it impossible not to think about the problem."
       },
       {
         "id": 57,
-        "text": "彼がそんなことを言ったはずがない。",
-        "answer": "He cannot have said such a thing."
-      }
-    ]
-  },
-  {
-    "category": "助動詞 - may[might] as well ～ / might as well ～ as … / may well ～",
-    "items": [
+        "text": "彼女は彼に真実を言うことが正しいと信じた。",
+        "answer": "She believed it right to tell him the truth."
+      },
       {
         "id": 58,
-        "text": "バスが来ないので、歩いたほうがよさそうだ。",
-        "answer": "The bus isn't coming, so we might as well walk."
+        "text": "あなたは彼女の気持ちを変えることが可能だと信じたのですか？",
+        "answer": "Did you believe it possible to change her mind?"
       },
       {
         "id": 59,
-        "text": "そんなつまらない映画を見るくらいなら、寝たほうがましだ。",
-        "answer": "I'd rather sleep than watch such a boring movie."
+        "text": "私はそこに行く必要があると感じている。",
+        "answer": "I feel it necessary to go there."
       },
       {
         "id": 60,
-        "text": "彼女が怒る可能性は十分にある。（彼女は怒るかもしれない。）",
-        "answer": "She may well get angry."
+        "text": "彼女は彼に会うことが重要だと感じた。",
+        "answer": "She felt it important to meet him."
       }
     ]
   },
   {
-    "category": "不定詞 - seem[appear] to ～",
+    "category": "it 構文_7",
     "items": [
       {
         "id": 61,
-        "text": "彼はとても疲れているようだ。",
-        "answer": "He seems to be very tired."
+        "text": "彼はその小説が傑作なのは本当だと思った。",
+        "answer": "He found it true that the novel was a masterpiece."
       },
       {
         "id": 62,
-        "text": "彼女はそのニュースを知っているようだ。",
-        "answer": "She seems to know the news."
+        "text": "彼女は子供たちがそんなに静かなのは不思議だと思った。",
+        "answer": "She found it strange that her children were so quiet."
       },
       {
         "id": 63,
-        "text": "子どもたちは新しい先生を気に入っているようだ。",
-        "answer": "The children appear to like the new teacher."
-      }
-    ]
-  },
-  {
-    "category": "不定詞 - be said[believed、predicted など] to ～",
-    "items": [
+        "text": "彼がすべてについてとても知識があるのは驚くべきことだとみんなが思った。",
+        "answer": "Everybody found it surprising that he was so knowledgeable about everything."
+      },
       {
         "id": 64,
-        "text": "来年に物価がさらに上がると予想されている。",
-        "answer": "Prices are predicted to rise further next year."
+        "text": "私は我々がもっと頻繁に会うことが望ましいと思う。",
+        "answer": "I think it desirable that we meet more often."
       },
       {
         "id": 65,
-        "text": "このお城は300年前に建てられたと言われている。",
-        "answer": "This castle is said to have been built 300 years ago."
+        "text": "あなたは彼らが真実を知っている可能性はあると思いますか？",
+        "answer": "Do you think it possible that they know the truth?"
       },
       {
         "id": 66,
-        "text": "彼は5か国語を話せると言われている。",
-        "answer": "He is said to speak five languages."
+        "text": "メアリーはその考えが気に入らないことをはっきりさせた。",
+        "answer": "Mary made it clear that she did not like the idea."
       },
       {
         "id": 67,
-        "text": "その湖には大きな魚が棲んでいると言われている。",
-        "answer": "A huge fish is said to live in that lake."
-      }
-    ]
-  },
-  {
-    "category": "不定詞 - 完了不定詞",
-    "items": [
+        "text": "トムは花瓶を壊したことを秘密にしておいた。",
+        "answer": "Tom kept it secret that he had broken the vase."
+      },
       {
         "id": 68,
-        "text": "彼女は学生時代にフランスに住んでいたようだ。",
-        "answer": "She appears to have lived in France when she was a student."
+        "text": "その男は人々が彼のために一生懸命働くことを当然のことと受け取っている。",
+        "answer": "The man takes it for granted that people work hard for him."
       },
       {
         "id": 69,
-        "text": "昨日あなたに会えてうれしかった。",
-        "answer": "I am glad to have met you yesterday."
+        "text": "彼がそのような良い教育を受けることができたのは両親のおかげです。",
+        "answer": "He owes it to his parents that he could obtain such a good education."
       },
       {
         "id": 70,
-        "text": "彼は昨夜よく眠れなかったようだ。",
-        "answer": "He seems not to have slept well last night."
+        "text": "彼らは全員がその会議に出席することを重要とは考えていなかった。",
+        "answer": "They did not consider it important that everybody attended the meeting."
       }
     ]
   },
   {
-    "category": "不定詞 - 知覚動詞と使役動詞の原形不定詞とその受動態",
+    "category": "it 構文_8",
     "items": [
       {
         "id": 71,
-        "text": "私は誰かがドアをノックするのを聞いた。",
-        "answer": "I heard someone knock on the door."
+        "text": "メアリーが昨日買ったのはこのドレスです。",
+        "answer": "It was this dress that Mary bought yesterday."
       },
       {
         "id": 72,
-        "text": "彼は私に部屋を掃除させた。",
-        "answer": "He made me clean the room."
+        "text": "私が彼らが一緒に歩いているのを見たのは昨日です。",
+        "answer": "It was yesterday that I saw them walking together."
       },
       {
         "id": 73,
-        "text": "私は彼の部屋を掃除させられた。",
-        "answer": "I was made to clean his room."
-      }
-    ]
-  },
-  {
-    "category": "不定詞 - be to ～ / 独立不定詞",
-    "items": [
+        "text": "あなたが素敵なバッグを買ったのはこの店ですか？",
+        "answer": "Was it at this store that you bought the nice bag?"
+      },
       {
         "id": 74,
-        "text": "会議は午前10時に始まる予定だ。",
-        "answer": "The meeting is to start at 10 a.m."
+        "text": "そこにエミリーと一緒に行ったのはあなたですか？",
+        "answer": "Was it you who went there with Emily?"
       },
       {
         "id": 75,
-        "text": "正直に言うと、私はその仕事が好きではない。",
-        "answer": "To be honest, I don't like that job."
+        "text": "私が訪ねる時、トムが決して在宅していないのはなぜなのだ？",
+        "answer": "Why is it that Tom is never at home when I visit him?"
       },
       {
         "id": 76,
-        "text": "さらに悪いことに、雨が降り始めた。",
-        "answer": "To make matters worse, it started to rain."
-      }
-    ]
-  },
-  {
-    "category": "不定詞 - have something[nothing など] to do with ～",
-    "items": [
+        "text": "あの騒音を出しているのは何だろう？",
+        "answer": "What is it that makes that noise?"
+      },
       {
         "id": 77,
-        "text": "私はこの事故とは何の関係もない。",
-        "answer": "I have nothing to do with this accident."
+        "text": "あなた方があのレストランで食事をしたのはいつでしたか？",
+        "answer": "When was it that you had dinner at that restaurant?"
       },
       {
         "id": 78,
-        "text": "それは私たちの計画と何か関係がありますか。",
-        "answer": "Does that have anything to do with our plan?"
+        "text": "彼女が会いたがっているのは誰ですか？",
+        "answer": "Who is it that she wants to meet?"
       },
       {
         "id": 79,
-        "text": "食事は健康と大いに関係がある。",
-        "answer": "Diet has a lot to do with health."
+        "text": "一体どこであなたの時計は見つけられたのですか？",
+        "answer": "Where was it that your watch was found?"
+      },
+      {
+        "id": 80,
+        "text": "一体どうやってその泥棒はその家に侵入したのですか？",
+        "answer": "How was it that the thief broke into the house?"
       }
     ]
   },
   {
-    "category": "不定詞 - in order to ～ / so as to ～ / so ～ as to … / ～ enough to …",
+    "category": "関係詞_1",
     "items": [
       {
-        "id": 80,
-        "text": "始発電車に乗るために、私は5時に起きた。",
-        "answer": "I got up at five in order to catch the first train."
-      },
-      {
         "id": 81,
-        "text": "誰も起こさないように、彼女は静かに歩いた。",
-        "answer": "She walked quietly so as not to wake anyone up."
+        "text": "彼女には息子が2人いて彼らは外国に住んでいる。",
+        "answer": "She has two sons, who live abroad."
       },
       {
         "id": 82,
-        "text": "彼女は親切にも私を助けてくれた。",
-        "answer": "She was so kind as to help me."
+        "text": "その作家の本はとても人気があるが彼はニューヨークに住んでいる。",
+        "answer": "The writer, whose books are very popular, lives in New York."
       },
       {
         "id": 83,
-        "text": "彼は試験に受かるほど頭が良い。",
-        "answer": "He is smart enough to pass the exam."
-      }
-    ]
-  },
-  {
-    "category": "分詞・分詞構文 - 現在分詞と過去分詞の使い分け",
-    "items": [
+        "text": "彼らの娘はフランス人と結婚したが、彼女はパリで音楽を勉強している時に彼と出会った。",
+        "answer": "Their daughter married a Frenchman, whom she met while she was studying music in Paris."
+      },
       {
         "id": 84,
-        "text": "あそこで走っている男の子は私の弟です。",
-        "answer": "The boy running over there is my brother."
+        "text": "今朝私は公園で散歩をしたが、そこでたまたま旧友に会った。",
+        "answer": "This morning I took a walk in the park, where I happened to meet an old friend."
       },
       {
         "id": 85,
-        "text": "これは日本で作られたカメラです。",
-        "answer": "This is a camera made in Japan."
+        "text": "7時にもう一回来てください。その頃には彼は帰宅していますから。",
+        "answer": "Please come again at seven, when he will be home."
       },
       {
         "id": 86,
-        "text": "ベンチで寝ている猫はとてもかわいい。",
-        "answer": "The cat sleeping on the bench is very cute."
-      }
-    ]
-  },
-  {
-    "category": "分詞・分詞構文 - S + V + 現在分詞 / 知覚動詞 + O + 現在分詞・過去分詞",
-    "items": [
+        "text": "その年彼は一冊の本を出版したがその本はとてもよく売れた。",
+        "answer": "That year he published a book, which sold very well."
+      },
       {
         "id": 87,
-        "text": "彼女は窓のそばに座って本を読んでいた。",
-        "answer": "She sat reading a book by the window."
+        "text": "道はひどく混んでいたが我々はそのことを予想していなかった。",
+        "answer": "The traffic was very heavy, which we did not expect."
       },
       {
         "id": 88,
-        "text": "私は彼女がピアノを弾いているのを見た。",
-        "answer": "I saw her playing the piano."
-      },
-      {
-        "id": 89,
-        "text": "私は自分の名前が呼ばれるのを聞いた。",
-        "answer": "I heard my name called."
+        "text": "その少年は映画スターになると友人たちに言ったが、それは実現した。",
+        "answer": "The boy told his friends that he would become a movie star, which came true."
       }
     ]
   },
   {
-    "category": "分詞・分詞構文 - 分詞構文：基本形 / 否定",
+    "category": "関係詞_2",
     "items": [
       {
+        "id": 89,
+        "text": "彼らには二人の娘がいてどちらも医者になった。",
+        "answer": "They have two daughters, both of whom became doctors."
+      },
+      {
         "id": 90,
-        "text": "通りを歩いていて、私は古い友人にばったり会った。",
-        "answer": "Walking along the street, I ran into an old friend."
+        "text": "彼は10冊の本を書きそのうちの1冊は英語に翻訳された。",
+        "answer": "He wrote 10 books, one of which was translated into English."
       },
       {
         "id": 91,
-        "text": "その手紙を読んで、彼はとても喜んだ。",
-        "answer": "Reading the letter, he became very happy."
+        "text": "彼女はたくさんのドーナツを作り、そのうちのいくつかを私にくれた。",
+        "answer": "She made many donuts, some of which she gave me."
       },
       {
         "id": 92,
-        "text": "何と言っていいか分からなかったので、私は黙っていた。",
-        "answer": "Not knowing what to say, I kept silent."
-      }
-    ]
-  },
-  {
-    "category": "分詞・分詞構文 - 過去分詞で始まる分詞構文",
-    "items": [
+        "text": "私には外国人の友達が何人かいるがみんな日本語が上手だ。",
+        "answer": "I have some foreign friends, all of whom speak Japanese well."
+      },
       {
         "id": 93,
-        "text": "高い山に囲まれているので、その村は冬がとても寒い。",
-        "answer": "Surrounded by high mountains, the village is very cold in winter."
+        "text": "昨日私は本を購入したがもうほとんど読んでしまった。",
+        "answer": "Yesterday I bought a book, most of which I have already read."
       },
       {
         "id": 94,
-        "text": "英語で書かれているので、その本は私には読みにくい。",
-        "answer": "Written in English, the book is hard for me to read."
+        "text": "彼は私に2枚の写真を見せてくれたが、どちらも私は以前に見たことがなかった。",
+        "answer": "He showed me two pictures, neither of which I had seen before."
       },
       {
         "id": 95,
-        "text": "疲れ果てていたので、彼はすぐに眠りについた。",
-        "answer": "Tired out, he fell asleep right away."
+        "text": "彼はかつてたくさんのお金を稼いだが今は全く残っていない。",
+        "answer": "He once earned a lot of money, none of which is left now."
+      },
+      {
+        "id": 96,
+        "text": "私は2台の車を持っているがどちらかを売らなければならない。",
+        "answer": "I have two cars, either of which I have to sell."
       }
     ]
   },
   {
-    "category": "分詞・分詞構文 - having + 過去分詞",
+    "category": "関係詞_3",
     "items": [
       {
-        "id": 96,
-        "text": "宿題を終えたので、私はゲームをして遊んだ。",
-        "answer": "Having finished my homework, I played video games."
-      },
-      {
         "id": 97,
-        "text": "カギをなくしてしまったので、私は家に入れなかった。",
-        "answer": "Having lost my key, I couldn't enter my house."
+        "text": "彼は父親の言うことなら何でも信じる。",
+        "answer": "He believes whatever his father says."
       },
       {
         "id": 98,
-        "text": "京都に何度も行ったことがあるので、彼はその町をよく知っている。",
-        "answer": "Having visited Kyoto many times, he knows the city well."
-      }
-    ]
-  },
-  {
-    "category": "分詞・分詞構文 - 独立分詞構文",
-    "items": [
+        "text": "あなたが何と言おうと私はそこに行きます。",
+        "answer": "Whatever you say, I will go there."
+      },
       {
         "id": 99,
-        "text": "天気が良ければ、私たちは明日ピクニックに行きます。",
-        "answer": "Weather permitting, we will go on a picnic tomorrow."
+        "text": "私は誰でも欲しい人にこの本をあげます。",
+        "answer": "I will give this book to whoever wants it."
       },
       {
         "id": 100,
-        "text": "夜が近づくにつれて、気温が急に下がった。",
-        "answer": "Night coming on, the temperature dropped suddenly."
+        "text": "最初に全問を解いた人が勝者になります。",
+        "answer": "Whoever solves all the problems first will be the winner."
       },
       {
         "id": 101,
-        "text": "最後のバスが出てしまったので、私たちは歩いて帰らなければならなかった。",
-        "answer": "The last bus having left, we had to walk home."
-      }
-    ]
-  },
-  {
-    "category": "分詞・分詞構文 - 付帯状況の with",
-    "items": [
+        "text": "誰が来てもドアを開けてはいけません。",
+        "answer": "Whoever comes, you must not open the door."
+      },
       {
         "id": 102,
-        "text": "彼は腕を組んでそこに立っていた。",
-        "answer": "He was standing there with his arms folded."
+        "text": "どれでも好きなのを選んでいいよ。",
+        "answer": "You can choose whichever you want."
       },
       {
         "id": 103,
-        "text": "目を開けたまま眠ることはできない。",
-        "answer": "You cannot sleep with your eyes open."
+        "text": "どちらを買ってもあなたはがっかりすることはないでしょう。",
+        "answer": "Whichever you buy, you won't be disappointed."
       },
       {
         "id": 104,
-        "text": "彼女は犬を後ろに従えて歩いていた。",
-        "answer": "She was walking with her dog following behind her."
-      }
-    ]
-  },
-  {
-    "category": "分詞・分詞構文 - 分詞構文を使った慣用表現",
-    "items": [
+        "text": "彼はどこに住もうとそこでの生活を楽しめるでしょう。",
+        "answer": "Wherever he lives, he will be able to enjoy life there."
+      },
       {
         "id": 105,
-        "text": "一般的に言って、日本の電車はとても正確だ。",
-        "answer": "Generally speaking, trains in Japan are very punctual."
+        "text": "君の行きたいところどこにでも連れて行くよ。",
+        "answer": "I will take you wherever you want to go."
       },
       {
         "id": 106,
-        "text": "厳密に言うと、その答えは正しくない。",
-        "answer": "Strictly speaking, that answer is not correct."
+        "text": "彼女はその写真を見るといつでも幸福な子供時代を思い出した。",
+        "answer": "Whenever she looked at the picture, she remembered her happy childhood."
       },
       {
         "id": 107,
-        "text": "彼の表情から判断すると、彼は怒っているようだ。",
-        "answer": "Judging from his look, he seems to be angry."
+        "text": "どんなに疲れていようとも彼は毎日ジムに行く。",
+        "answer": "However tired he is, he goes to the gym every day."
+      },
+      {
+        "id": 108,
+        "text": "あなたがそれをどのようにやっても結果は同じでしょう。",
+        "answer": "However you do it, the result will be the same."
       }
     ]
   },
   {
-    "category": "分詞・分詞構文 - have[get] + O + 過去分詞",
+    "category": "関係詞_4",
     "items": [
       {
-        "id": 108,
-        "text": "私は昨日、髪を切ってもらった。",
-        "answer": "I had my hair cut yesterday."
-      },
-      {
         "id": 109,
-        "text": "彼は電車の中で財布を盗まれた。",
-        "answer": "He had his wallet stolen on the train."
+        "text": "ここが私が大抵昼食を食べるところです。",
+        "answer": "This is where I usually have lunch."
       },
       {
         "id": 110,
-        "text": "来週までにこのレポートを終わらせなければならない。",
-        "answer": "I have to get this report finished by next week."
-      }
-    ]
-  },
-  {
-    "category": "動名詞 - 動詞、前置詞、句動詞の目的語として",
-    "items": [
+        "text": "彼らは水の浅いところで子供たちを泳がせてやった。",
+        "answer": "They let the children swim where the water was shallow."
+      },
       {
         "id": 111,
-        "text": "彼女は新しい言語を学ぶことを楽しんでいる。",
-        "answer": "She enjoys learning new languages."
+        "text": "意志あるところに道あり。",
+        "answer": "Where there is a will, there is a way."
       },
       {
         "id": 112,
-        "text": "彼は早起きすることに慣れている。",
-        "answer": "He is used to getting up early."
+        "text": "これを元あった場所に戻しなさい。",
+        "answer": "Put this back where it was."
       },
       {
         "id": 113,
-        "text": "彼はついにタバコをやめた。",
-        "answer": "He finally gave up smoking."
-      }
-    ]
-  },
-  {
-    "category": "動名詞 - 動名詞の否定・受動態",
-    "items": [
+        "text": "それがあなたが初めて彼に会った時だったのですか？",
+        "answer": "Was that when you met him for the first time?"
+      },
       {
         "id": 114,
-        "text": "私は会議に出席しなかったことを謝った。",
-        "answer": "I apologized for not attending the meeting."
+        "text": "晩秋は多くの旅行者がその都市を訪れる時だ。",
+        "answer": "Late autumn is when many tourists visit the city."
       },
       {
         "id": 115,
-        "text": "私は人前で笑われるのが嫌いだ。",
-        "answer": "I hate being laughed at in public."
+        "text": "こういうわけで彼らは日本に何年も住んでいるのです。",
+        "answer": "This is why they have lived in Japan for so many years."
       },
       {
         "id": 116,
-        "text": "彼女は子ども扱いされるのが好きではない。",
-        "answer": "She doesn't like being treated like a child."
+        "text": "そういうふうに彼らは知り合った。",
+        "answer": "That is how they got to know each other."
       }
     ]
   },
   {
-    "category": "動名詞 - 動名詞の意味上の主語",
+    "category": "関係詞_5",
     "items": [
       {
         "id": 117,
-        "text": "私がここでタバコを吸っても構いませんか。",
-        "answer": "Do you mind my smoking here?"
+        "text": "彼はかつての彼ではない。",
+        "answer": "He is not what he once was."
       },
       {
         "id": 118,
-        "text": "みんな彼がパーティーに来るのを楽しみにしている。",
-        "answer": "Everyone is looking forward to his coming to the party."
+        "text": "今の私があるのは両親のおかげです。",
+        "answer": "My parents made me what I am."
       },
       {
         "id": 119,
-        "text": "私はトムがそのテストに合格したことを誇りに思っている。",
-        "answer": "I am proud of Tom's passing the test."
-      }
-    ]
-  },
-  {
-    "category": "動名詞 - having + 過去分詞（完了動名詞）",
-    "items": [
+        "text": "私は私。",
+        "answer": "I am what I am."
+      },
       {
         "id": 120,
-        "text": "彼は以前その映画を見たことを覚えていた。",
-        "answer": "He remembered having seen the movie before."
+        "text": "今の私があるのはあなたのおかげです。",
+        "answer": "I owe what I am to you."
       },
       {
         "id": 121,
-        "text": "彼は子どものころに嘘をついたことを後悔している。",
-        "answer": "He regrets having told a lie when he was a child."
+        "text": "私たちが今日あるのはあなた方のご協力のおかげです。",
+        "answer": "We owe what we are today to your cooperation."
       },
       {
         "id": 122,
-        "text": "彼女は会議に遅れたことを恥ずかしく思っている。",
-        "answer": "She is ashamed of having been late for the meeting."
-      }
-    ]
-  },
-  {
-    "category": "動名詞 - prevent[stop、keep など] + O + from ～ing",
-    "items": [
+        "text": "空気と我々の関係は水と魚の関係と同じだ。",
+        "answer": "Air is to us what water is to fish."
+      },
       {
         "id": 123,
-        "text": "大雨のせいで、私たちは外出できなかった。",
-        "answer": "The heavy rain prevented us from going out."
+        "text": "読書と頭の関係は食べ物と体の関係と同じだ。",
+        "answer": "Reading is to the mind what food is to the body."
       },
       {
         "id": 124,
-        "text": "病気のせいで、彼は試合に出られなかった。",
-        "answer": "Illness kept him from playing in the game."
-      },
+        "text": "人間にとって微笑みとは、花にとっての日の光と同じである。",
+        "answer": "What sunshine is to flowers, smiles are to humanity."
+      }
+    ]
+  },
+  {
+    "category": "関係詞_6",
+    "items": [
       {
         "id": 125,
-        "text": "大きな音がして、昨夜は眠れなかった。",
-        "answer": "The loud noise stopped me from sleeping last night."
+        "text": "彼女は上司に持てる能力をすべて示そうとした。",
+        "answer": "She tried to show her boss what ability she had."
       },
       {
         "id": 126,
-        "text": "大雪のため、私たちは空港に着けなかった。",
-        "answer": "The heavy snow prevented us from reaching the airport."
-      }
-    ]
-  },
-  {
-    "category": "動名詞 - It is no use ～ing / There is no ～ing / be worth ～ing",
-    "items": [
+        "text": "彼は運べるだけの本を持ってきた。",
+        "answer": "He brought what books he could carry."
+      },
       {
         "id": 127,
-        "text": "彼に助けを求めても無駄だ。",
-        "answer": "It is no use asking him for help."
+        "text": "私はなけなしの金をその男に与えた。",
+        "answer": "I gave the man what little money I had."
       },
       {
         "id": 128,
-        "text": "明日何が起こるかは分からない。",
-        "answer": "There is no telling what will happen tomorrow."
+        "text": "彼らは手に入る限りの金を蓄えた。",
+        "answer": "They saved what little money they got."
       },
       {
         "id": 129,
-        "text": "その美術館は一度訪れる価値がある。",
-        "answer": "The museum is worth visiting once."
-      }
-    ]
-  },
-  {
-    "category": "動名詞 - never ～ without ～ing / cannot help ～ing / on ～ing / in ～ing",
-    "items": [
+        "text": "できる限りの手伝いをするよ。",
+        "answer": "I will give you what little help I can."
+      },
       {
         "id": 130,
-        "text": "私はこの歌を聴くといつも故郷を思い出す。",
-        "answer": "I never listen to this song without thinking of my hometown."
+        "text": "私はそのテーマに関して自分の持っている本をすべて彼に貸した。",
+        "answer": "I lent him what few books I had on the subject."
       },
       {
         "id": 131,
-        "text": "そのジョークを聞いて笑わずにはいられなかった。",
-        "answer": "I couldn't help laughing at the joke."
-      },
+        "text": "私の数少ない友人たちはみんな素晴らしい人たちだ。",
+        "answer": "What few friends I have are wonderful people."
+      }
+    ]
+  },
+  {
+    "category": "関係詞_7",
+    "items": [
       {
         "id": 132,
-        "text": "駅に着くとすぐに、私は彼女に電話した。",
-        "answer": "On arriving at the station, I called her."
+        "text": "私たちの先生はいわゆる人格者だ。",
+        "answer": "Our teacher is what is called a man of character."
       },
       {
         "id": 133,
-        "text": "この機械を使う際は、説明書をよく読んでください。",
-        "answer": "In using this machine, please read the manual carefully."
-      }
-    ]
-  },
-  {
-    "category": "仮定法 - 仮定法過去",
-    "items": [
+        "text": "彼はいわゆる生き地引きだ。",
+        "answer": "He is what is called a walking dictionary."
+      },
       {
         "id": 134,
-        "text": "もし鳥になれたら、君のところへ飛んでいけるのに。",
-        "answer": "If I were a bird, I could fly to you."
+        "text": "私はいわゆるグローバリゼーションが良いものとは思わない。",
+        "answer": "I don't believe in what they call globalization."
       },
       {
         "id": 135,
-        "text": "もしもっと時間があれば、新しい趣味を始められるのに。",
-        "answer": "If I had more time, I could start a new hobby."
+        "text": "彼女はいわゆる本の虫だった。",
+        "answer": "She was what you call a bookworm."
       },
       {
         "id": 136,
-        "text": "もし彼女の電話番号を知っていたら、今すぐ電話するのに。",
-        "answer": "If I knew her phone number, I would call her right now."
-      }
-    ]
-  },
-  {
-    "category": "仮定法 - 仮定法過去完了",
-    "items": [
+        "text": "この家は大きいしおまけにそれほど高くない。",
+        "answer": "This house is large and, what's more, not so expensive."
+      },
       {
         "id": 137,
-        "text": "もしあのとき彼の助言を聞いていたら、失敗しなかったのに。",
-        "answer": "If I had listened to his advice then, I would not have failed."
+        "text": "この仕事はそんなに大変でないし、さらにいいことに給料が良い。",
+        "answer": "This job is not so hard, and what's better, the pay is good."
       },
       {
         "id": 138,
-        "text": "もしもっと一生懸命勉強していたら、彼は大学の試験に合格しただろう。",
-        "answer": "If he had studied harder, he would have passed the university exam."
+        "text": "私たちは道に迷ってしまいさらに悪いことに雨が降り始めた。",
+        "answer": "We got lost, and what was worse, it began to rain."
       },
       {
         "id": 139,
-        "text": "もし地図を持ってきていたら、道に迷わなかったのに。",
-        "answer": "If we had brought a map, we wouldn't have lost our way."
-      }
-    ]
-  },
-  {
-    "category": "仮定法 - S wish ～ / If only ～",
-    "items": [
+        "text": "あれやこれやで彼女はゆっくりする時間が全くなかった。",
+        "answer": "What with this and that, she had no time to relax."
+      },
       {
         "id": 140,
-        "text": "もっと英語が上手に話せたらいいのに。",
-        "answer": "I wish I could speak English better."
+        "text": "雨やら交通渋滞やらで私たちは遅く到着した。",
+        "answer": "What with the rain and the traffic jam, we arrived late."
       },
       {
         "id": 141,
-        "text": "明日晴れてくれたらいいのになあ。",
-        "answer": "I wish it would be sunny tomorrow."
-      },
-      {
-        "id": 142,
-        "text": "あのとき真実を言っていればなあ！",
-        "answer": "If only I had told the truth then!"
+        "text": "私たちはコンビニで菓子やソフトドリンクや何やらを買った。",
+        "answer": "At the convenience store, we bought snacks, soft drinks, and whatnot."
       }
     ]
   },
   {
-    "category": "仮定法 - If it were not for ～ / If it had not been for ～",
+    "category": "関係詞_8",
     "items": [
       {
+        "id": 142,
+        "text": "私は彼が着ているのと同じジャケットを買いたい。",
+        "answer": "I would like to buy the same jacket as he is wearing."
+      },
+      {
         "id": 143,
-        "text": "もし太陽がなければ、地球上に生物はいないだろう。",
-        "answer": "If it were not for the sun, there would be no life on Earth."
+        "text": "彼は昨日着ていたのと同じジャケットを着ている。",
+        "answer": "He is wearing the same jacket as he was wearing yesterday."
       },
       {
         "id": 144,
-        "text": "もし水がなければ、人間は生きていけないだろう。",
-        "answer": "If it were not for water, humans could not survive."
+        "text": "私の誕生日に妻は私が前の月になくしたのと同じ時計をくれた。",
+        "answer": "For my birthday, my wife gave me the same watch as I had lost a month before."
       },
       {
         "id": 145,
-        "text": "もしあなたの助けがなかったら、私は失敗していただろう。",
-        "answer": "If it had not been for your help, I would have failed."
-      }
-    ]
-  },
-  {
-    "category": "仮定法 - If S should ～ / If S were to ～",
-    "items": [
+        "text": "バンコクで私たちは去年泊まったのと同じホテルに泊まる予定です。",
+        "answer": "In Bangkok, we are going to stay at the same hotel as we did last year."
+      },
       {
         "id": 146,
-        "text": "万一雨が降ったら、イベントは中止になります。",
-        "answer": "If it should rain, the event will be canceled."
+        "text": "私は私の人生を豊かにしてくれるような趣味を持ちたい。",
+        "answer": "I would like to have such a hobby as will enrich my life."
       },
       {
         "id": 147,
-        "text": "万一彼が電話してきたら、午後5時に戻ると伝えてください。",
-        "answer": "If he should call, please tell him I will be back at five."
+        "text": "その本は万人に理解されうるような簡単な英語で書かれている。",
+        "answer": "The book is written in such easy English as can be understood by everyone."
       },
       {
         "id": 148,
-        "text": "仮に太陽が西から昇るとしても、私は考えを変えない。",
-        "answer": "If the sun were to rise in the west, I would not change my mind."
-      }
-    ]
-  },
-  {
-    "category": "仮定法 - 倒置",
-    "items": [
-      {
-        "id": 149,
-        "text": "もしそこにいたら、君を助けられたのに。",
-        "answer": "Had I been there, I could have helped you."
+        "text": "彼女にはよくあることだが、遅れてきた。",
+        "answer": "As is often the case with her, she came late."
       },
       {
-        "id": 150,
-        "text": "もし私があなたの立場だったら、その申し出を受け入れるだろう。",
-        "answer": "Were I in your shoes, I would accept the offer."
+        "id": 149,
+        "text": "彼にはよくあることだが、彼は日を間違えた。",
+        "answer": "He got the dates mixed up, as is often the case with him."
       }
     ]
   },
   {
-    "category": "仮定法 - as if[though]",
+    "category": "関係詞_9",
     "items": [
       {
+        "id": 150,
+        "text": "その事実を知らない者はいない。",
+        "answer": "There is no one but knows the fact."
+      },
+      {
         "id": 151,
-        "text": "彼はまるで社長であるかのように振る舞う。",
-        "answer": "He acts as if he were the president."
+        "text": "例外のない規則はない。",
+        "answer": "There is no rule but has exceptions."
       },
       {
         "id": 152,
-        "text": "彼女はまるで幽霊を見たかのように青ざめていた。",
-        "answer": "She looked pale as if she had seen a ghost."
+        "text": "我々の中で彼の功績に畏敬の念を抱かない者はいない。",
+        "answer": "There are none of us but are awed by his exploits."
       },
       {
         "id": 153,
-        "text": "彼はまるで何も起きなかったかのように話し続けた。",
-        "answer": "He kept talking as though nothing had happened."
-      }
-    ]
-  },
-  {
-    "category": "仮定法 - if 節の代用",
-    "items": [
+        "text": "自分の子供を愛さない母親はいない。",
+        "answer": "There is no mother but loves her own child."
+      },
       {
         "id": 154,
-        "text": "君の助けがなかったら、この仕事を終えられなかっただろう。",
-        "answer": "Without your help, I couldn't have finished this job."
+        "text": "欠点のない人は一人もいない。",
+        "answer": "There is nobody but has their faults."
       },
       {
         "id": 155,
-        "text": "彼があんなふうに話すのを聞くと、先生だと思うだろう。",
-        "answer": "To hear him talk like that, you would think he was a teacher."
+        "text": "必要以上の食べ物があった。",
+        "answer": "There was more food than was needed."
       },
       {
         "id": 156,
-        "text": "10分早ければ、そのバスに乗れたのに。",
-        "answer": "Ten minutes earlier, you could have caught the bus."
+        "text": "子どもに必要以上の金を与えるべきではない。",
+        "answer": "You should not give your children more money than is necessary for them."
+      },
+      {
+        "id": 157,
+        "text": "手続きは予想されたより時間がかかった。",
+        "answer": "The procedure took more time than was expected."
       }
     ]
   },
   {
-    "category": "仮定法 - 仮定法現在",
+    "category": "助動詞_1",
     "items": [
       {
-        "id": 157,
-        "text": "すべての生徒がルールを守ることが大切だと思う。",
-        "answer": "I think it important that every student follow the rules."
-      },
-      {
         "id": 158,
-        "text": "医者は彼がすぐに入院することを勧めた。",
-        "answer": "The doctor suggested that he be hospitalized immediately."
+        "text": "私はもう行かなきゃ。",
+        "answer": "I had better go now."
       },
       {
         "id": 159,
-        "text": "彼女は私たちがすぐに出発すべきだと主張した。",
-        "answer": "She insisted that we leave at once."
+        "text": "その列車に乗るために我々は急いだ方がいい。",
+        "answer": "We had better hurry up to catch the train."
       },
       {
         "id": 160,
-        "text": "すべての市民がルールを守ることが重要だ。",
-        "answer": "It is important that every citizen obey the rules."
-      }
-    ]
-  },
-  {
-    "category": "完了形 - 過去完了形・未来完了形",
-    "items": [
+        "text": "健康を害したくないならあなたはそんなに飲まない方が良い。",
+        "answer": "You had better not drink so much if you don't want to ruin your health."
+      },
       {
         "id": 161,
-        "text": "私が駅に着いたとき、電車はすでに出発していた。",
-        "answer": "The train had already left when I arrived at the station."
+        "text": "すぐに町から出て行った方が良い。",
+        "answer": "You had better get out of town at once."
       },
       {
         "id": 162,
-        "text": "来月で東京に住んで5年になる。",
-        "answer": "I will have lived in Tokyo for five years next month."
+        "text": "あなたはもっと注意するべきだ。",
+        "answer": "You ought to be more careful."
       },
       {
         "id": 163,
-        "text": "午後5時までには、私はこの宿題を終えているだろう。",
-        "answer": "I will have finished this homework by 5 p.m."
-      }
-    ]
-  },
-  {
-    "category": "進行形 - 受動態の進行形 / be being + 形容詞",
-    "items": [
+        "text": "トムはもう家にいるはずだ。",
+        "answer": "Tom ought to be home by now."
+      },
       {
         "id": 164,
-        "text": "その橋は今修理されているところです。",
-        "answer": "The bridge is being repaired now."
+        "text": "そのような行動は許されるべきではない。",
+        "answer": "Such behavior ought not to be allowed."
       },
       {
         "id": 165,
-        "text": "駅の近くに新しい病院が今建てられているところです。",
-        "answer": "A new hospital is being built near the station now."
+        "text": "私はどちらかというと家にいたい。",
+        "answer": "I would rather stay at home."
       },
       {
         "id": 166,
-        "text": "今日は彼は妙に親切だ（いつもと違って親切に振る舞っている）。",
-        "answer": "He is being unusually kind today."
+        "text": "私はどちらかというとそのパーティーに行きたくない。",
+        "answer": "I would rather not go to the party."
+      },
+      {
+        "id": 167,
+        "text": "僕は映画に行くより釣りに行きたい。",
+        "answer": "I would rather go fishing than go to the movies."
       }
     ]
   },
   {
-    "category": "「時」を表す構文 - It is not until ～ that … / It won't be long before ～ / It has been[It is] ～ since …",
+    "category": "助動詞_2",
     "items": [
       {
-        "id": 167,
-        "text": "病気になって初めて、健康の大切さに気づく。",
-        "answer": "It is not until we get sick that we realize the importance of health."
-      },
-      {
         "id": 168,
-        "text": "まもなく春がやってくるだろう。",
-        "answer": "It won't be long before spring comes."
+        "text": "私はこの映画を以前に見たかもしれない。",
+        "answer": "I may have seen this movie before."
       },
       {
         "id": 169,
-        "text": "最後に彼に会ってから3年になる。",
-        "answer": "It has been three years since I last saw him."
-      }
-    ]
-  },
-  {
-    "category": "「時」を表す構文 - hardly ～ when … / no sooner ～ than … / as soon as",
-    "items": [
+        "text": "彼はその知らせを聞かなかったのかもしれない。",
+        "answer": "He may not have heard the news."
+      },
       {
         "id": 170,
-        "text": "家に着くか着かないかのうちに、雨が降り始めた。",
-        "answer": "I had hardly got home when it began to rain."
+        "text": "トムは寝坊したに違いない。",
+        "answer": "Tom must have overslept."
       },
       {
         "id": 171,
-        "text": "私が目を閉じるやいなや、目覚まし時計が鳴った。",
-        "answer": "As soon as I closed my eyes, the alarm clock rang."
+        "text": "彼女がそんなことを言ったはずがない。",
+        "answer": "She could not have said such a thing."
       },
       {
         "id": 172,
-        "text": "彼は席に着くやいなや、眠ってしまった。",
-        "answer": "No sooner had he sat down than he fell asleep."
-      }
-    ]
-  },
-  {
-    "category": "「時」を表す構文 - the moment / the instant / once",
-    "items": [
+        "text": "あなたはそれを彼らに前もって説明するべきだった。",
+        "answer": "You should have explained it to them beforehand."
+      },
       {
         "id": 173,
-        "text": "彼の顔を見た瞬間、何か悪いことが起きたと分かった。",
-        "answer": "The moment I saw his face, I knew something bad had happened."
+        "text": "私たちは彼にその計画について話すべきではなかった。",
+        "answer": "We shouldn't have told him about the plan."
       },
       {
         "id": 174,
-        "text": "家に着いた瞬間、電話が鳴り始めた。",
-        "answer": "The instant I got home, the phone started ringing."
+        "text": "あなたはそんなに早く起きる必要はなかったのに。",
+        "answer": "You needn't have gotten up so early."
       },
       {
         "id": 175,
-        "text": "彼はそのニュースを聞いた瞬間、飛び上がった。",
-        "answer": "He jumped up the moment he heard the news."
+        "text": "もっと早くこの措置が取られるべきだった。",
+        "answer": "This measure ought to have been taken earlier."
       },
       {
         "id": 176,
-        "text": "一度約束したら、それを守らなければならない。",
-        "answer": "Once you make a promise, you must keep it."
+        "text": "この事実は公表されるべきではなかった。",
+        "answer": "This fact ought not to have been made public."
+      },
+      {
+        "id": 177,
+        "text": "私は彼の忠告に従うべきではなかったのだろうか。",
+        "answer": "Ought I not to have followed his advice?"
       }
     ]
   },
   {
-    "category": "比較 - 倍数表現（～ times / twice + as … as）",
+    "category": "助動詞_3",
     "items": [
       {
-        "id": 177,
-        "text": "この川はあの川の3倍の長さがある。",
-        "answer": "This river is three times as long as that one."
-      },
-      {
         "id": 178,
-        "text": "この箱はあの箱の4倍の重さがある。",
-        "answer": "This box is four times as heavy as that one."
+        "text": "あなたは彼女と一緒に行った方が良い。",
+        "answer": "You may as well go with her."
       },
       {
         "id": 179,
-        "text": "この部屋は前の部屋より2倍広い。",
-        "answer": "This room is twice as large as the previous one."
-      }
-    ]
-  },
-  {
-    "category": "比較 - no more than ～ / no less than ～",
-    "items": [
+        "text": "私たちは列車に乗る代わりに車でそこに行った方が良い。",
+        "answer": "We may as well go there by car instead of taking the train."
+      },
       {
         "id": 180,
-        "text": "彼は財布にたった500円しか持っていなかった。",
-        "answer": "He had no more than 500 yen in his wallet."
+        "text": "かなりの雨が降っているから試合は中止される方が良い。",
+        "answer": "The game may as well be cancelled because it is raining quite heavily."
       },
       {
         "id": 181,
-        "text": "そのバッグはたった1,000円しかしなかった。",
-        "answer": "The bag cost no more than 1,000 yen."
+        "text": "熱があるならあなたは出かけない方が良い。",
+        "answer": "You may as well not go out if you have a temperature."
       },
       {
         "id": 182,
-        "text": "そのテストには50人もの生徒が参加した。",
-        "answer": "No less than 50 students took the test."
-      }
-    ]
-  },
-  {
-    "category": "比較 - no more ～ than … / no less ～ than …",
-    "items": [
+        "text": "そんなことにお金を使うよりは捨てた方が良い。",
+        "answer": "You might as well throw away money as spend it on something like that."
+      },
       {
         "id": 183,
-        "text": "クジラが魚でないのと同様に、コウモリも鳥ではない。",
-        "answer": "A bat is no more a bird than a whale is a fish."
+        "text": "彼と話すよりは石垣と話す方がましだ。",
+        "answer": "I might as well talk to a stone wall as talk to him."
       },
       {
         "id": 184,
-        "text": "私が英語を話せないのは、君がフランス語を話せないのと同じだ。",
-        "answer": "I can no more speak English than you can speak French."
+        "text": "彼女が子供たちを誇りに思うのはもっともだ。",
+        "answer": "She may well be proud of her children."
       },
       {
         "id": 185,
-        "text": "健康は富に劣らず大切だ。",
-        "answer": "Health is no less important than wealth."
-      }
-    ]
-  },
-  {
-    "category": "比較 - the + 比較級 ～, the + 比較級 …",
-    "items": [
+        "text": "あなたがそう言うのももっともです。",
+        "answer": "You may well say so."
+      },
       {
         "id": 186,
-        "text": "高く登れば登るほど、気温は下がる。",
-        "answer": "The higher we climb, the colder it gets."
+        "text": "交通渋滞は今頃は終わっているだろう。",
+        "answer": "The traffic jam may well be over by now."
       },
       {
         "id": 187,
-        "text": "本を読めば読むほど、新しいことを学べる。",
-        "answer": "The more books you read, the more new things you learn."
-      },
-      {
-        "id": 188,
-        "text": "早ければ早いほどよい。",
-        "answer": "The sooner, the better."
+        "text": "彼が言うことはおそらく本当だろう。",
+        "answer": "What he says may well be true."
       }
     ]
   },
   {
-    "category": "比較 - 最上級 (that) S have ever + 過去分詞",
+    "category": "不定詞_1",
     "items": [
       {
+        "id": 188,
+        "text": "彼女は彼が好きなようだ。",
+        "answer": "She seems to like him."
+      },
+      {
         "id": 189,
-        "text": "これは私がこれまで読んだ中で一番面白い本だ。",
-        "answer": "This is the most interesting book I have ever read."
+        "text": "彼らはみんなその事実を知っているようだった。",
+        "answer": "They all seemed to know the fact."
       },
       {
         "id": 190,
-        "text": "ここは私が今まで訪れた中で一番美しい町だ。",
-        "answer": "This is the most beautiful town I have ever visited."
-      }
-    ]
-  },
-  {
-    "category": "接続詞 - 命令文 + and / 命令文 + or[otherwise]",
-    "items": [
+        "text": "彼女はその申し出に満足しているようには見えなかった。",
+        "answer": "She didn't seem to be satisfied with the offer."
+      },
       {
         "id": 191,
-        "text": "一生懸命勉強しなさい、そうすれば試験に受かりますよ。",
-        "answer": "Study hard, and you will pass the exam."
+        "text": "このプランには一つ問題があるように思われる。",
+        "answer": "There seems to be a problem with this plan."
       },
       {
         "id": 192,
-        "text": "今すぐ出発しなさい、さもなければ電車に遅れますよ。",
-        "answer": "Leave right now, or you will miss the train."
+        "text": "彼の報告書には多くの間違いがあるようだ。",
+        "answer": "There seem to be many mistakes in his report."
       },
       {
         "id": 193,
-        "text": "毎日水をやりなさい、そうしないと花は枯れてしまいますよ。",
-        "answer": "Water the flowers every day, or they will die."
-      }
-    ]
-  },
-  {
-    "category": "接続詞 - 条件の if / as long as と範囲を示す as far as",
-    "items": [
+        "text": "招待客はみんなパーティーを楽しんでいるようだった。",
+        "answer": "All the guests seemed to be enjoying the party."
+      },
       {
         "id": 194,
-        "text": "万一何か問題が起きたら、すぐにお知らせください。",
-        "answer": " If anything goes wrong, please let me know immediately."
+        "text": "その男性は酔っているようには見えなかった。",
+        "answer": "The man did not seem to be drunk."
       },
       {
         "id": 195,
-        "text": "私が知る限り、彼は来週東京にいます。",
-        "answer": "As far as I know, he will be in Tokyo next week."
+        "text": "彼らはお互いを知っているようでしたか？",
+        "answer": "Did they seem to know each other?"
       },
       {
         "id": 196,
-        "text": "私の覚えている限りでは、彼は一度も遅刻したことがない。",
-        "answer": "As far as I remember, he has never been late."
+        "text": "あの人たちはとても裕福に見える。",
+        "answer": "Those people seem to be very wealthy."
       },
       {
         "id": 197,
-        "text": "ルールを守る限り、この部屋を使ってもいいですよ。",
-        "answer": "As long as you follow the rules, you may use this room."
+        "text": "彼女はみんなに尊敬されているようだ。",
+        "answer": "She seems to be respected by everyone."
       }
     ]
   },
   {
-    "category": "接続詞 - so ～ that … / S is such that …",
+    "category": "不定詞_2",
     "items": [
       {
         "id": 198,
-        "text": "彼女はとても疲れていたので、一歩も歩けなかった。",
-        "answer": "She was so tired that she couldn't walk another step."
+        "text": "彼は世界で最も偉大な作家の一人だと言われている。",
+        "answer": "He is said to be one of the world's greatest writers."
       },
       {
         "id": 199,
-        "text": "彼はとても速く走ったので、誰も追いつけなかった。",
-        "answer": "He ran so fast that nobody could catch up with him."
+        "text": "光より速く移動するものはないと言われている。",
+        "answer": "Nothing is said to travel faster than light."
       },
       {
         "id": 200,
-        "text": "その被害は言葉で言い表せないほどだった。",
-        "answer": "The damage was such that words could not describe it."
-      }
-    ]
-  },
-  {
-    "category": "接続詞 - 目的を表す so that",
-    "items": [
+        "text": "世界には何千もの言語があると言われている。",
+        "answer": "There are said to be thousands of languages in the world."
+      },
       {
         "id": 201,
-        "text": "彼は皆に聞こえるように大きな声で話した。",
-        "answer": "He spoke loudly so that everyone could hear him."
+        "text": "かつて地球は平らだと信じられていた。",
+        "answer": "The earth was once believed to be flat."
       },
       {
         "id": 202,
-        "text": "電車に間に合うように、私は走った。",
-        "answer": "I ran so that I could catch the train."
-      }
-    ]
-  },
-  {
-    "category": "接続詞 - 理由の now that / 結果の so",
-    "items": [
+        "text": "その男は超能力を持っていると信じられていた。",
+        "answer": "The man was believed to have supernatural power."
+      },
       {
         "id": 203,
-        "text": "もう夏休みなので、どこかへ旅行しよう。",
-        "answer": "Now that summer vacation is here, let's travel somewhere."
+        "text": "その治療法は安全だと考えられている。",
+        "answer": "The treatment is thought to be safe."
       },
       {
         "id": 204,
-        "text": "試験が終わった今、少しゆっくり休もう。",
-        "answer": "Now that the exam is over, let's take a good rest."
+        "text": "彼は非常に優秀なビジネスマンであると考えられていた。",
+        "answer": "He was thought to be a very good businessman."
       },
       {
         "id": 205,
-        "text": "雨が激しく降っていたので、私たちは試合を中止した。",
-        "answer": "It rained heavily, so we canceled the game."
-      }
-    ]
-  },
-  {
-    "category": "接続詞 - The fact[problem など] is that … / the fact[problem など] that …",
-    "items": [
+        "text": "彼は正午に来ることになっている。",
+        "answer": "He is supposed to come at noon."
+      },
       {
         "id": 206,
-        "text": "問題は、私たちに十分な時間がないということだ。",
-        "answer": "The problem is that we don't have enough time."
+        "text": "僕はどうすればいいんだ？",
+        "answer": "What am I supposed to do?"
       },
       {
         "id": 207,
-        "text": "良いニュースは、私たちが明日休めるということだ。",
-        "answer": "The good news is that we can take a day off tomorrow."
-      },
-      {
-        "id": 208,
-        "text": "彼が嘘をついたという事実が、みんなを怒らせた。",
-        "answer": "The fact that he lied made everyone angry."
+        "text": "彼は父親の仕事を継ぐものと予想されている。",
+        "answer": "He is expected to take over his father's business."
       }
     ]
   },
   {
-    "category": "接続詞 - not only A but also B / B as well as A",
+    "category": "不定詞_3",
     "items": [
       {
+        "id": 208,
+        "text": "彼は一晩中起きていたようだ。",
+        "answer": "He seems to have stayed up all night."
+      },
+      {
         "id": 209,
-        "text": "彼女は英語だけでなくフランス語も話せる。",
-        "answer": "She can speak not only English but also French."
+        "text": "メアリーは昨日病気だったようだ。",
+        "answer": "Mary seems to have been sick yesterday."
       },
       {
         "id": 210,
-        "text": "彼は歌が上手なだけでなく、ピアノも弾ける。",
-        "answer": "He can not only sing well, but also play the piano."
+        "text": "昨夜雨が降ったようだ。",
+        "answer": "It seems to have rained last night."
       },
       {
         "id": 211,
-        "text": "マイクだけでなくケイトもそのパーティーに参加する。",
-        "answer": "Kate as well as Mike is going to join the party."
-      }
-    ]
-  },
-  {
-    "category": "否定 - 部分否定",
-    "items": [
+        "text": "この部屋はすでに誰かに掃除されたようだ。",
+        "answer": "This room seems to have already been cleaned by someone."
+      },
       {
         "id": 212,
-        "text": "お金持ちの全員が幸せというわけではない。",
-        "answer": "Not all rich people are happy."
+        "text": "彼らがここに長い間住んでいるとは思われない。",
+        "answer": "They don't seem to have lived here for a long time."
       },
       {
         "id": 213,
-        "text": "私はいつも早く起きられるとは限らない。",
-        "answer": "I cannot always get up early."
+        "text": "それらの車はちゃんと洗われたようには見えなかった。",
+        "answer": "Those cars didn't seem to have been washed properly."
       },
       {
         "id": 214,
-        "text": "私は必ずしもあなたの意見に賛成しているわけではない。",
-        "answer": "I do not necessarily agree with your opinion."
-      }
-    ]
-  },
-  {
-    "category": "否定 - not either / neither",
-    "items": [
+        "text": "彼の死は事故だったと考えられている。",
+        "answer": "His death is thought to have been an accident."
+      },
       {
         "id": 215,
-        "text": "私はコーヒーを飲みません。トムも飲みません。",
-        "answer": "I don't drink coffee, and Tom doesn't either."
+        "text": "その指輪は誰かに盗まれたと考えられていた。",
+        "answer": "The ring was thought to have been stolen by someone."
       },
       {
         "id": 216,
-        "text": "私は昨日テレビを見なかったし、姉も見なかった。",
-        "answer": "I didn't watch TV yesterday, and my sister didn't either."
+        "text": "その行方不明の子供は見つけられたと報じられた。",
+        "answer": "The missing child was reported to have been found."
       },
       {
         "id": 217,
-        "text": "両親はどちらもそのニュースを知らなかった。",
-        "answer": "Neither of my parents knew the news."
+        "text": "その動物がその時代この地域に生息していたとは考えられていませんでした。",
+        "answer": "The animal was not thought to have inhabited this area at that time."
       }
     ]
   },
   {
-    "category": "否定 - not any + 名詞 / no + 名詞",
+    "category": "不定詞_4",
     "items": [
       {
         "id": 218,
-        "text": "私には時間がまったくない。",
-        "answer": "I don't have any time. / I have no time at all."
+        "text": "私はその子供たちが通りを横切るのを見た。",
+        "answer": "I saw the children cross the street."
       },
       {
         "id": 219,
-        "text": "冷蔵庫にはミルクがまったく残っていない。",
-        "answer": "There isn't any milk left in the fridge."
+        "text": "彼女がピアノを弾くのを聞きましょう。",
+        "answer": "Let's listen to her play the piano."
       },
       {
         "id": 220,
-        "text": "この問題には簡単な解決策はない。",
-        "answer": "There is no easy solution to this problem."
-      }
-    ]
-  },
-  {
-    "category": "否定 - none",
-    "items": [
+        "text": "あなたは家が揺れるのを感じましたか？",
+        "answer": "Did you feel the house shake?"
+      },
       {
         "id": 221,
-        "text": "私はこれらのお菓子のうち一つも食べなかった。",
-        "answer": "I ate none of these snacks."
+        "text": "彼の母は彼に部屋を掃除させた。",
+        "answer": "His mother made him clean the room."
       },
       {
         "id": 222,
-        "text": "私の友人は誰もその映画を見なかった。",
-        "answer": "None of my friends saw the movie."
+        "text": "彼女は夫に電球を新しいものと取り替えてもらった。",
+        "answer": "She had her husband replace the light bulb with a new one."
       },
       {
         "id": 223,
-        "text": "「コーヒーはどのくらい残っていますか」「まったく残っていません」",
-        "answer": "\"How much coffee is left?\" \"None.\""
-      }
-    ]
-  },
-  {
-    "category": "否定 - no one / nobody / nothing",
-    "items": [
+        "text": "その男性は子供たちを彼の庭で遊ばせてやった。",
+        "answer": "The man let the children play in his garden."
+      },
       {
         "id": 224,
-        "text": "部屋には誰もいなかった。",
-        "answer": "Nobody was in the room."
+        "text": "その男性は部屋に忍び込むのを見られた。",
+        "answer": "The man was seen to sneak into the room."
       },
       {
         "id": 225,
-        "text": "誰一人その質問に答えられなかった。",
-        "answer": "No one could answer the question."
+        "text": "彼は独り言を言うのを妻に聞かれた。",
+        "answer": "He was heard to talk to himself by his wife."
       },
       {
         "id": 226,
-        "text": "今日やることは何もない。",
-        "answer": "I have nothing to do today."
+        "text": "トムは父親に車を洗わされた。",
+        "answer": "Tom was made to wash the car by his father."
+      },
+      {
+        "id": 227,
+        "text": "私は上司に残業させられた。",
+        "answer": "I was made to work overtime by my boss."
       }
     ]
   },
   {
-    "category": "否定 - few / little",
+    "category": "不定詞_5",
     "items": [
       {
-        "id": 227,
-        "text": "このテストに合格した生徒はほとんどいなかった。",
-        "answer": "Few students passed this test."
-      },
-      {
         "id": 228,
-        "text": "彼は友人がほとんどいないが、とても幸せそうだ。",
-        "answer": "He has few friends, yet he looks very happy."
+        "text": "その催しは来週の日曜日に開催される予定です。",
+        "answer": "The event is to be held next Sunday."
       },
       {
         "id": 229,
-        "text": "瓶には水がほとんど残っていない。",
-        "answer": "There is little water left in the bottle."
-      }
-    ]
-  },
-  {
-    "category": "否定 - hardly[scarcely] / seldom[rarely]",
-    "items": [
+        "text": "私たちは何をしなければならないのですか？",
+        "answer": "What are we to do?"
+      },
       {
         "id": 230,
-        "text": "私は最近ほとんどテレビを見ない。",
-        "answer": "I hardly watch TV these days."
+        "text": "試験に合格するつもりならあなたはすぐに勉強を開始するべきです。",
+        "answer": "If you are to pass the exam, you should start studying immediately."
       },
       {
         "id": 231,
-        "text": "私は彼の声がほとんど聞こえなかった。",
-        "answer": "I could scarcely hear his voice."
+        "text": "その夜は星が見えませんでした。",
+        "answer": "No stars were to be seen that night."
       },
       {
         "id": 232,
-        "text": "彼はめったに遅刻しない。",
-        "answer": "He is seldom late."
-      }
-    ]
-  },
-  {
-    "category": "譲歩 - even if ～ / even though ～ / whether ～ or not / whether ～ or …",
-    "items": [
+        "text": "彼らは二度と会うことはなかった。",
+        "answer": "They were never to see each other again."
+      },
       {
         "id": 233,
-        "text": "たとえ明日雨が降っても、私は散歩に行きます。",
-        "answer": "Even if it rains tomorrow, I will go for a walk."
+        "text": "実を言うと映画はつまらなかった。",
+        "answer": "To tell the truth, the movie was boring."
       },
       {
         "id": 234,
-        "text": "とても高かったけれども、私はそのカメラを買った。",
-        "answer": "Even though it was very expensive, I bought that camera."
+        "text": "率直に言って私はあなたの申し出を受け入れることができません。",
+        "answer": "To be frank with you, I can't accept your offer."
       },
       {
         "id": 235,
-        "text": "彼が同意しようとしまいと、私たちは始めなければならない。",
-        "answer": "Whether he agrees or not, we must start."
+        "text": "まずこの部屋を掃除しましょう。",
+        "answer": "To begin with, let's clean this room."
       },
       {
         "id": 236,
-        "text": "晴れようが雨が降ろうが、私たちは山に登る。",
-        "answer": "Whether it shines or rains, we will climb the mountain."
+        "text": "確かに彼は本当に頭がいい。",
+        "answer": "To be sure, he is really smart."
+      },
+      {
+        "id": 237,
+        "text": "言うまでもなく実際にその俳優に会った時彼女は興奮した。",
+        "answer": "Needless to say, she was excited when she met the actor in the flesh."
       }
     ]
   },
   {
-    "category": "譲歩 - 形容詞[副詞・名詞] + as[though] + S + V",
+    "category": "不定詞_6",
     "items": [
       {
-        "id": 237,
-        "text": "若いけれども、彼はとても落ち着いている。",
-        "answer": "Young as he is, he is very calm."
-      },
-      {
         "id": 238,
-        "text": "子どもだけれども、彼はとても礼儀正しい。",
-        "answer": "Child as he is, he is very polite."
+        "text": "私は彼らとは全く関係がありません。",
+        "answer": "I have nothing to do with them."
       },
       {
         "id": 239,
-        "text": "一生懸命やったけれども、時間内に終わらなかった。",
-        "answer": "Hard as I tried, I couldn't finish in time."
-      }
-    ]
-  },
-  {
-    "category": "譲歩 - no matter what[how など]",
-    "items": [
+        "text": "そのような能力はビジネスでの成功とはほとんど関係がない。",
+        "answer": "Such ability has little to do with success in business."
+      },
       {
         "id": 240,
-        "text": "どんなにお金持ちの人でも、時間は買えない。",
-        "answer": "No matter how rich you are, you can't buy time."
+        "text": "その会社はその事故と何らかの関係があった。",
+        "answer": "The company had something to do with the accident."
       },
       {
         "id": 241,
-        "text": "何が起こっても、あきらめないで。",
-        "answer": "No matter what happens, don't give up."
+        "text": "その男はその犯罪と何らかの関係があったのですか？",
+        "answer": "Did the man have anything to do with the crime?"
       },
       {
         "id": 242,
-        "text": "どんなに遅くても、帰ったら電話してください。",
-        "answer": "No matter how late it is, please call me when you get home."
+        "text": "これは精神衛生と大いに関係がある。",
+        "answer": "This has a lot to do with mental health."
       },
       {
         "id": 243,
-        "text": "どこへ行っても、同じような店が見つかる。",
-        "answer": "No matter where you go, you will find similar shops."
-      }
-    ]
-  },
-  {
-    "category": "その他 - some ～, others … など",
-    "items": [
+        "text": "それが私の将来と何の関係があるのですか？",
+        "answer": "What does that have to do with my future?"
+      },
       {
         "id": 244,
-        "text": "サッカーが好きな人もいれば、野球が好きな人もいる。",
-        "answer": "Some people like soccer, and others like baseball."
+        "text": "あなたはそのプロジェクトと何の関係があったのですか？",
+        "answer": "What did you have to do with the project?"
       },
       {
         "id": 245,
-        "text": "バスで通う生徒もいれば、自転車で通う生徒もいる。",
-        "answer": "Some students go to school by bus, and others by bike."
-      },
-      {
-        "id": 246,
-        "text": "1つは赤で、もう1つは青だ。",
-        "answer": "One is red, and the other is blue."
+        "text": "これらの種類の病気はストレスと関係がある。",
+        "answer": "These kinds of diseases have to do with stress."
       }
     ]
   },
   {
-    "category": "無生物主語 - make / help",
+    "category": "不定詞_7",
     "items": [
       {
+        "id": 246,
+        "text": "彼らは家を買うためにお金を貯めている。",
+        "answer": "They are saving up in order to buy a house."
+      },
+      {
         "id": 247,
-        "text": "この薬を飲めば気分が良くなりますよ。",
-        "answer": "This medicine will make you feel better."
+        "text": "彼は目標を達成するために一生懸命働いた。",
+        "answer": "He worked hard in order to meet the goal."
       },
       {
         "id": 248,
-        "text": "この地図があれば、簡単に駅を見つけられますよ。",
-        "answer": "This map will help you find the station easily."
+        "text": "彼は雪道で滑って転ばぬよう注意深く歩いた。",
+        "answer": "He walked carefully in order not to slip and fall on the snowy road."
+      },
+      {
+        "id": 249,
+        "text": "私たちは始発列車に乗るために早起きしなければならなかった。",
+        "answer": "We had to get up early so as to catch the first train."
+      },
+      {
+        "id": 250,
+        "text": "彼は何が起こっているのか見るために立ち上がった。",
+        "answer": "He stood up so as to see what was going on."
+      },
+      {
+        "id": 251,
+        "text": "その学生は試験に落ちないように懸命に勉強した。",
+        "answer": "The student studied hard so as not to fail the exam."
+      },
+      {
+        "id": 252,
+        "text": "彼女は親切にも私を車で家まで送ってくれた。",
+        "answer": "She was so kind as to drive me home."
+      },
+      {
+        "id": 253,
+        "text": "私は同じ間違いをするほど愚かではありません。",
+        "answer": "I am not so stupid as to make the same mistake."
+      },
+      {
+        "id": 254,
+        "text": "彼は親切にも僕を一晩泊めてくれた。",
+        "answer": "He was kind enough to let me stay overnight at his place."
+      },
+      {
+        "id": 255,
+        "text": "私はジェット機を買えるほど金持ちではない。",
+        "answer": "I'm not rich enough to buy a jet plane."
       }
     ]
   },
   {
-    "category": "その他 - 倒置",
+    "category": "分詞・分詞構文_1",
     "items": [
       {
-        "id": 249,
-        "text": "そんな素晴らしい景色はこれまで一度も見たことがない。",
-        "answer": "Never have I seen such a wonderful view."
+        "id": 256,
+        "text": "退屈した少女はあくびをした。",
+        "answer": "The bored girl yawned."
       },
       {
-        "id": 250,
-        "text": "テーブルの上に古い箱が置いてあった。",
-        "answer": "On the table stood an old box."
+        "id": 257,
+        "text": "それは退屈な映画だった。",
+        "answer": "That was a boring movie."
       },
       {
-        "id": 251,
-        "text": "彼と別れて初めて、彼がどれほど大切だったかに気づいた。",
-        "answer": "Only after we broke up did I realize how important he was."
+        "id": 258,
+        "text": "結果はがっかりするものだった。",
+        "answer": "The result was disappointing."
+      },
+      {
+        "id": 259,
+        "text": "がっかりした男は肩をすくめた。",
+        "answer": "The disappointed man shrugged."
+      },
+      {
+        "id": 260,
+        "text": "それは魅惑的なショーだった。",
+        "answer": "That was a fascinating show."
+      },
+      {
+        "id": 261,
+        "text": "魅惑された少女はため息をついた。",
+        "answer": "The fascinated girl sighed."
+      },
+      {
+        "id": 262,
+        "text": "驚いた女性は悲鳴を上げた。",
+        "answer": "The surprised woman screamed."
+      },
+      {
+        "id": 263,
+        "text": "その知らせは驚くものだった。",
+        "answer": "The news was surprising."
+      },
+      {
+        "id": 264,
+        "text": "その少女は降る雪を見ていた。",
+        "answer": "The girl was watching the falling snow."
+      },
+      {
+        "id": 265,
+        "text": "地面は落ち葉で覆われていた。",
+        "answer": "The ground was covered with fallen leaves."
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_2",
+    "items": [
+      {
+        "id": 266,
+        "text": "彼はテレビを見ながら横になっていた。",
+        "answer": "He lay watching TV."
+      },
+      {
+        "id": 267,
+        "text": "その犬は跳ねながら私の方へやってきた。",
+        "answer": "The dog came hopping toward me."
+      },
+      {
+        "id": 268,
+        "text": "その老人は子供たちに囲まれて座っていた。",
+        "answer": "The old man sat surrounded by children."
+      },
+      {
+        "id": 269,
+        "text": "彼らはその光景に驚いて立ち尽くしていた。",
+        "answer": "They stood astounded at the sight."
+      },
+      {
+        "id": 270,
+        "text": "私は何人かの人がその部屋で待っているのを見た。",
+        "answer": "I saw a few people waiting in the room."
+      },
+      {
+        "id": 271,
+        "text": "私は胸がドキドキしているのを感じた。",
+        "answer": "I felt my heart beating fast."
+      },
+      {
+        "id": 272,
+        "text": "彼女は月が美しく輝いているのをじっと見た。",
+        "answer": "She watched the moon shining beautifully."
+      },
+      {
+        "id": 273,
+        "text": "私は一人の男が何人かの警官に逮捕されるのを見た。",
+        "answer": "I saw a man arrested by some police officers."
+      },
+      {
+        "id": 274,
+        "text": "あなたは自分の名前が呼ばれるのを聞きませんでしたか？",
+        "answer": "Didn't you hear your name called?"
+      },
+      {
+        "id": 275,
+        "text": "あなたは今までにこの言語が話されるのを聞いたことがありますか？",
+        "answer": "Have you ever heard this language spoken?"
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_3",
+    "items": [
+      {
+        "id": 276,
+        "text": "見上げると1羽の白鳥が見えた。",
+        "answer": "Looking up, I saw a swan."
+      },
+      {
+        "id": 277,
+        "text": "私を見ると彼は「やあ」と言った。",
+        "answer": "Seeing me, he said, \"Hi.\""
+      },
+      {
+        "id": 278,
+        "text": "あの角を左に曲がるとあなたは駅に着くでしょう。",
+        "answer": "Turning left at that corner, you will get to the station."
+      },
+      {
+        "id": 279,
+        "text": "海の近くに住んでいるので彼はよく釣りに行く。",
+        "answer": "Living near the sea, he often goes fishing."
+      },
+      {
+        "id": 280,
+        "text": "嵐がその地域を襲い大きな被害をもたらした。",
+        "answer": "The storm hit the area, causing great damage."
+      },
+      {
+        "id": 281,
+        "text": "あなたが全力を尽くしたことは認めますが私は結果に満足していません。",
+        "answer": "Admitting that you did your best, I am not satisfied with the result."
+      },
+      {
+        "id": 282,
+        "text": "昨日彼女は具合が良くなかったので仕事に行かなかった。",
+        "answer": "Not feeling well yesterday, she did not go to work."
+      },
+      {
+        "id": 283,
+        "text": "全く運動をしないとあなたは病気になるかもしれません。",
+        "answer": "Not doing any exercise, you may get sick."
+      },
+      {
+        "id": 284,
+        "text": "その時十分なお金の持ち合わせがなくて僕はその本を買えなかった。",
+        "answer": "Not having enough money with me at the time, I couldn't buy the book."
+      },
+      {
+        "id": 285,
+        "text": "何と言っていいかわからず少女は黙っていた。",
+        "answer": "Not knowing what to say, the girl kept silent."
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_4",
+    "items": [
+      {
+        "id": 286,
+        "text": "川に沿って歩いている時、彼はとても大きな魚を見た。",
+        "answer": "Walking along the river, he saw a very big fish."
+      },
+      {
+        "id": 287,
+        "text": "風呂に入りながら、私の父はお気に入りの歌を歌った。",
+        "answer": "Taking a bath, my father sang his favorite song."
+      },
+      {
+        "id": 288,
+        "text": "車で家に帰る途中彼は事故に巻き込まれた。",
+        "answer": "Driving home, he was involved in an accident."
+      },
+      {
+        "id": 289,
+        "text": "簡単な文体で書かれているのでその小説は読みやすかった。",
+        "answer": "Written in a simple style, the novel was easy to read."
+      },
+      {
+        "id": 290,
+        "text": "遠くから見ると彼の家は城のように見えた。",
+        "answer": "Seen from a distance, his house looked like a castle."
+      },
+      {
+        "id": 291,
+        "text": "ガシャンという音に驚いて、その猫は飛び上がった。",
+        "answer": "Surprised by the crash, the cat jumped."
+      },
+      {
+        "id": 292,
+        "text": "その科目に興味がなかったので、その生徒は授業中眠かった。",
+        "answer": "Not interested in the subject, the student felt sleepy during the class."
+      },
+      {
+        "id": 293,
+        "text": "その日は疲れていたので彼は早めに寝た。",
+        "answer": "Tired that day, he went to bed early."
+      },
+      {
+        "id": 294,
+        "text": "怒っていたので彼女は一言も口を聞かなかった。",
+        "answer": "Angry, she did not say a word."
+      },
+      {
+        "id": 295,
+        "text": "流暢にフランス語を話せたので、彼女はパリ滞在を楽しむことができた。",
+        "answer": "Able to speak French fluently, she could enjoy her stay in Paris."
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_5",
+    "items": [
+      {
+        "id": 296,
+        "text": "昼食を食べて彼はオフィスに戻った。",
+        "answer": "Having eaten lunch, he got back to the office."
+      },
+      {
+        "id": 297,
+        "text": "10代の時に日本に住んでいたのでメアリーは日本語を流暢に話す。",
+        "answer": "Having lived in Japan in her teens, Mary speaks Japanese fluently."
+      },
+      {
+        "id": 298,
+        "text": "長い間この町に住んでいるので彼はここにたくさんの知り合いがいる。",
+        "answer": "Having lived in this town for a long time, he has many acquaintances here."
+      },
+      {
+        "id": 299,
+        "text": "先週時計をなくしたので、私は新しい時計を買う必要がある。",
+        "answer": "Having lost my watch last week, I need to buy a new one."
+      },
+      {
+        "id": 300,
+        "text": "結婚して20年になるので彼は妻の好みをわかっている。",
+        "answer": "Having been married to her for 20 years, he knows his wife's taste."
+      },
+      {
+        "id": 301,
+        "text": "その国には以前行ったことがあるので、私たちは今年別の国を訪れるだろう。",
+        "answer": "Having been to the country before, we will visit another country this year."
+      },
+      {
+        "id": 302,
+        "text": "あまり真面目に勉強しなかったので、その学生は試験に落ちた。",
+        "answer": "Not having studied very seriously, the student failed the exam."
+      },
+      {
+        "id": 303,
+        "text": "以前に一度もその男に会ったことがなかったので、彼女は彼に話しかけなかった。",
+        "answer": "Never having met the man before, she did not speak to him."
+      },
+      {
+        "id": 304,
+        "text": "以前犬に噛まれたことがあるので彼女は犬を怖がっている。",
+        "answer": "Having been bitten by a dog before, she is afraid of dogs."
+      },
+      {
+        "id": 305,
+        "text": "一度もそのように話しかけられたことがないので、彼女はどう返答していいかわからなかった。",
+        "answer": "Never having been spoken to that way, she did not know how to respond."
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_6",
+    "items": [
+      {
+        "id": 306,
+        "text": "晴れていたので彼は釣りに行った。",
+        "answer": "It being sunny, he went fishing."
+      },
+      {
+        "id": 307,
+        "text": "時刻が遅くて暗かったので、海岸には人がほとんどいなかった。",
+        "answer": "It being late and dark, there were few people on the beach."
+      },
+      {
+        "id": 308,
+        "text": "その本は面白くなかったので彼女は読むのをやめた。",
+        "answer": "The book not being interesting, she stopped reading it."
+      },
+      {
+        "id": 309,
+        "text": "冷蔵庫に何も食べるものがなかったので、彼はスーパーマーケットに行った。",
+        "answer": "There being nothing to eat in the refrigerator, he went to the supermarket."
+      },
+      {
+        "id": 310,
+        "text": "その少女は髪を風になびかせながら走った。",
+        "answer": "The girl ran, her hair streaming in the wind."
+      },
+      {
+        "id": 311,
+        "text": "月が昇ったので私たちはバルコニーに出た。",
+        "answer": "The moon having risen, we went out onto the balcony."
+      },
+      {
+        "id": 312,
+        "text": "雨が止んだので彼らは散歩に出かけた。",
+        "answer": "It having stopped raining, they went for a walk."
+      },
+      {
+        "id": 313,
+        "text": "その家は高い塀に囲まれていて、僕たちは誰がそこに住んでいるのかわからなかった。",
+        "answer": "The house being surrounded by a high fence, we did not know who lived there."
+      },
+      {
+        "id": 314,
+        "text": "家に侵入されたので彼は警察に電話をした。",
+        "answer": "His house having been broken into, he called the police."
+      },
+      {
+        "id": 315,
+        "text": "車がまだ修理されていなかったので、彼らはそこに電車で行った。",
+        "answer": "Their car not having been repaired, they went there by train."
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_7",
+    "items": [
+      {
+        "id": 316,
+        "text": "その少女は目を輝かせて入ってきた。",
+        "answer": "The girl came in with her eyes shining."
+      },
+      {
+        "id": 317,
+        "text": "彼は目を閉じて瞑想していた。",
+        "answer": "He was meditating with his eyes closed."
+      },
+      {
+        "id": 318,
+        "text": "その女性は足を組んでベンチに座っていた。",
+        "answer": "The woman was sitting on the bench with her legs crossed."
+      },
+      {
+        "id": 319,
+        "text": "お金がすっかりなくなって、彼は仕事を探さなければならなかった。",
+        "answer": "With all his money gone, he had to look for a job."
+      },
+      {
+        "id": 320,
+        "text": "君が近くでそんな騒音を立てているので、僕はこの本が読めない。",
+        "answer": "I can't read this book with you making that noise nearby."
+      },
+      {
+        "id": 321,
+        "text": "その男性は新聞を読んでいて彼の傍らで彼の子供たちが遊んでいた。",
+        "answer": "The man was reading the newspaper with his children playing beside him."
+      },
+      {
+        "id": 322,
+        "text": "口をいっぱいにして話してはいけません。",
+        "answer": "Don't speak with your mouth full."
+      },
+      {
+        "id": 323,
+        "text": "窓が全部開いていたので、家の中は少し寒かった。",
+        "answer": "It was a little cold inside the house with all the windows open."
+      },
+      {
+        "id": 324,
+        "text": "その少年はポケットに手を入れて歩いていた。",
+        "answer": "The boy was walking with his hands in his pockets."
+      },
+      {
+        "id": 325,
+        "text": "頬に涙を伝わせながら彼女はその映画を見ていた。",
+        "answer": "She was watching the movie with tears running down her cheeks."
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_8",
+    "items": [
+      {
+        "id": 326,
+        "text": "率直に言って私はそれが良い考えだとは思わない。",
+        "answer": "Frankly speaking, I don't think that is a good idea."
+      },
+      {
+        "id": 327,
+        "text": "一般的に言って、女性は男性より長生きだ。",
+        "answer": "Generally speaking, women live longer than men."
+      },
+      {
+        "id": 328,
+        "text": "厳密に言えば彼の言ったことは正しくなかった。",
+        "answer": "Strictly speaking, what he said was not right."
+      },
+      {
+        "id": 329,
+        "text": "彼の表情から判断して彼はその結果に満足していなかった。",
+        "answer": "Judging from his expression, he was not happy with the result."
+      },
+      {
+        "id": 330,
+        "text": "彼が来られなかったら私が行きますよ。",
+        "answer": "Supposing he can't come, I will go for him."
+      },
+      {
+        "id": 331,
+        "text": "映画といえばあなたはゴッドファーザーを見たことがありますか？",
+        "answer": "Speaking of movies, have you ever seen The Godfather?"
+      },
+      {
+        "id": 332,
+        "text": "年の割には、私の祖父は非常に活動的だ。",
+        "answer": "Considering his age, my grandfather is very active."
+      },
+      {
+        "id": 333,
+        "text": "天気が良ければ私たちは今週末ピクニックに行きます。",
+        "answer": "Weather permitting, we will go on a picnic this weekend."
+      },
+      {
+        "id": 334,
+        "text": "彼の頭が非常にいいとしても、この仕事をできるという保証はない。",
+        "answer": "Granted he is very smart, there is no guarantee that he can do this job."
+      },
+      {
+        "id": 335,
+        "text": "すべてを考慮するとそのイベントは成功だったと言える。",
+        "answer": "All things considered, we can say that the event was a success."
+      }
+    ]
+  },
+  {
+    "category": "分詞・分詞構文_9",
+    "items": [
+      {
+        "id": 336,
+        "text": "彼はガソリンスタンドで車を洗ってもらった。",
+        "answer": "He had his car washed at the gas station."
+      },
+      {
+        "id": 337,
+        "text": "ナンシーは電車の中で財布を盗まれた。",
+        "answer": "Nancy had her wallet stolen on the train."
+      },
+      {
+        "id": 338,
+        "text": "彼女は秘書に手紙をタイプしてもらった。",
+        "answer": "She had the letter typed by her secretary."
+      },
+      {
+        "id": 339,
+        "text": "あなたはあなたの目を医者に診察してもらうべきです。",
+        "answer": "You should have your eyes examined by the doctor."
+      },
+      {
+        "id": 340,
+        "text": "部屋をすぐに掃除してもらいたいのですが。",
+        "answer": "I would like to have my room cleaned at once."
+      },
+      {
+        "id": 341,
+        "text": "あなたの車はどこで傷つけられたのですか？",
+        "answer": "Where did you have your car damaged?"
+      },
+      {
+        "id": 342,
+        "text": "このピアノを調律してもらいたい。",
+        "answer": "I want to have this piano tuned."
+      },
+      {
+        "id": 343,
+        "text": "トムは指をドアに挟まれた。",
+        "answer": "Tom had his finger caught in the door."
+      },
+      {
+        "id": 344,
+        "text": "彼らは家をリフォームしてもらった。",
+        "answer": "They had their house renovated."
+      },
+      {
+        "id": 345,
+        "text": "彼はスピード違反で免停になった。",
+        "answer": "He had his driver's license suspended for speeding."
+      }
+    ]
+  },
+  {
+    "category": "動名詞_1",
+    "items": [
+      {
+        "id": 346,
+        "text": "ドアを閉めてくださいませんか？",
+        "answer": "Would you mind closing the door?"
+      },
+      {
+        "id": 347,
+        "text": "私はあなたのためにそこに行っても構いません。",
+        "answer": "I wouldn't mind going there for you."
+      },
+      {
+        "id": 348,
+        "text": "みんな試合を見て楽しみました。",
+        "answer": "Everyone enjoyed watching the game."
+      },
+      {
+        "id": 349,
+        "text": "彼は彼女と議論することを避けた。",
+        "answer": "He avoided arguing with her."
+      },
+      {
+        "id": 350,
+        "text": "少年は分厚い本を読み終えた。",
+        "answer": "The boy finished reading the thick book."
+      },
+      {
+        "id": 351,
+        "text": "数年前に私と一緒にここに来たことを覚えていますか？",
+        "answer": "Do you remember coming here with me a few years ago?"
+      },
+      {
+        "id": 352,
+        "text": "ジョンは日本語を話すのが上手ですか？",
+        "answer": "Is John good at speaking Japanese?"
+      },
+      {
+        "id": 353,
+        "text": "またお会いできるのを楽しみにしています。",
+        "answer": "I'm looking forward to seeing you again."
+      },
+      {
+        "id": 354,
+        "text": "彼は人前で話すことに慣れていません。",
+        "answer": "He is not used to speaking in public."
+      },
+      {
+        "id": 355,
+        "text": "彼らはそのプロジェクトを実施するのを来年まで延期した。",
+        "answer": "They put off carrying out the project until next year."
+      }
+    ]
+  },
+  {
+    "category": "動名詞_2",
+    "items": [
+      {
+        "id": 356,
+        "text": "彼は全力を尽くさなかったことで私を責めた。",
+        "answer": "He blamed me for not doing my best."
+      },
+      {
+        "id": 357,
+        "text": "あなたはその車を買わなかったことを後悔しているのですか？",
+        "answer": "Do you regret not buying the car?"
+      },
+      {
+        "id": 358,
+        "text": "そのことを考えないことは彼にとって困難だった。",
+        "answer": "Not thinking about it was hard for him."
+      },
+      {
+        "id": 359,
+        "text": "彼はEメールに返信しなかったことを彼女に謝罪した。",
+        "answer": "He apologized to her for not replying to her email."
+      },
+      {
+        "id": 360,
+        "text": "彼らは罰されることを恐れていた。",
+        "answer": "They were afraid of being punished."
+      },
+      {
+        "id": 361,
+        "text": "僕は急かされるのが嫌いだ。",
+        "answer": "I hate being rushed."
+      },
+      {
+        "id": 362,
+        "text": "その少年はかろうじて車にはねられずに済んだ。",
+        "answer": "The boy narrowly escaped being hit by the car."
+      },
+      {
+        "id": 363,
+        "text": "私はあだ名で呼ばれるのは気にしません。",
+        "answer": "I don't mind being called by my nickname."
+      }
+    ]
+  },
+  {
+    "category": "動名詞_3",
+    "items": [
+      {
+        "id": 364,
+        "text": "私はあなたが遊びに来てくれるのを楽しみにしています。",
+        "answer": "I look forward to your visiting us."
+      },
+      {
+        "id": 365,
+        "text": "私たちは彼女が試験に受かることを確信していた。",
+        "answer": "We were sure of her passing the exam."
+      },
+      {
+        "id": 366,
+        "text": "私の両親は私がそこに行くことに反対しました。",
+        "answer": "My parents opposed my going there."
+      },
+      {
+        "id": 367,
+        "text": "彼が貧しい人々のために働いたことは人々に感銘を与えた。",
+        "answer": "His working for the poor impressed people."
+      },
+      {
+        "id": 368,
+        "text": "彼らが時間通りに到着しなかったことが、いくつか問題を引き起こした。",
+        "answer": "Their not arriving on time caused some problems."
+      },
+      {
+        "id": 369,
+        "text": "息子がいつもの時間に帰宅しなかったことが彼女を心配させた。",
+        "answer": "Her son's not coming home at the usual time worried her."
+      },
+      {
+        "id": 370,
+        "text": "彼はお母さんが医師であることを誇りにしています。",
+        "answer": "He is proud of his mother being a doctor."
+      },
+      {
+        "id": 371,
+        "text": "トムがその賞を取ったことはみんなを大いに喜ばせた。",
+        "answer": "Tom's winning the award delighted everyone."
+      },
+      {
+        "id": 372,
+        "text": "私はナンシーがその事実を知らないことに驚いた。",
+        "answer": "I was surprised at Nancy not knowing the fact."
+      },
+      {
+        "id": 373,
+        "text": "彼は私たちが事前に情報を提供しないことに憤慨した。",
+        "answer": "He resented our not giving him the information beforehand."
+      }
+    ]
+  },
+  {
+    "category": "動名詞_4",
+    "items": [
+      {
+        "id": 374,
+        "text": "私はこの学校の生徒であったことを誇りに思います。",
+        "answer": "I am proud of having been a student of this school."
+      },
+      {
+        "id": 375,
+        "text": "その男はお金を盗んだことを認めた。",
+        "answer": "The man admitted having stolen the money."
+      },
+      {
+        "id": 376,
+        "text": "彼女はそのような馬鹿げた間違いをしたことを恥じています。",
+        "answer": "She is ashamed of having made such a silly mistake."
+      },
+      {
+        "id": 377,
+        "text": "彼らと話をしたことを否定しますか？",
+        "answer": "Do you deny having talked to them?"
+      },
+      {
+        "id": 378,
+        "text": "彼女はその映画スターに会ったことを自慢した。",
+        "answer": "She boasted of having met the movie star."
+      },
+      {
+        "id": 379,
+        "text": "その国を訪れたことは私たちにとって良い思い出です。",
+        "answer": "Having visited the country is a good memory for us."
+      },
+      {
+        "id": 380,
+        "text": "彼らは必要な措置を取らなかったことを認めた。",
+        "answer": "They admitted not having taken a necessary measure."
+      },
+      {
+        "id": 381,
+        "text": "彼らは息子がその大学を卒業したことを誇りに思っています。",
+        "answer": "They are proud of their son having graduated from that university."
+      },
+      {
+        "id": 382,
+        "text": "警察はその男が殺害されたことを否定した。",
+        "answer": "The police denied the man having been murdered."
+      },
+      {
+        "id": 383,
+        "text": "その男は賄賂を受け取ったことがないことを誇りに思っている。",
+        "answer": "The man is proud of never having been bribed."
+      }
+    ]
+  },
+  {
+    "category": "動名詞_5",
+    "items": [
+      {
+        "id": 384,
+        "text": "雨のせいで私たちはピクニックに行けなかった。",
+        "answer": "The rain prevented us from going on a picnic."
+      },
+      {
+        "id": 385,
+        "text": "この措置は、その病気が広まるのを防ぐかもしれない。",
+        "answer": "This measure may prevent the disease from spreading."
+      },
+      {
+        "id": 386,
+        "text": "外交交渉のおかげで紛争は戦争に発展しないで済んだ。",
+        "answer": "Diplomatic negotiations prevented the dispute from developing into a war."
+      },
+      {
+        "id": 387,
+        "text": "この薬は症状の悪化を防ぐでしょう。",
+        "answer": "This medicine will stop your symptoms from worsening."
+      },
+      {
+        "id": 388,
+        "text": "頭痛のため彼女はパーティーを十分に楽しむことができませんでした。",
+        "answer": "The headache stopped her from fully enjoying the party."
+      },
+      {
+        "id": 389,
+        "text": "怖かったけれど彼女はそこに行った。",
+        "answer": "Fear did not stop her from going there."
+      },
+      {
+        "id": 390,
+        "text": "手すりのおかげでその少年はバルコニーから落ちなかった。",
+        "answer": "The railing kept the boy from falling off the balcony."
+      },
+      {
+        "id": 391,
+        "text": "眠気のせいで私は仕事に集中できなかった。",
+        "answer": "Sleepiness kept me from concentrating on my work."
+      },
+      {
+        "id": 392,
+        "text": "学校は生徒が携帯電話を持ってくることを禁止しています。",
+        "answer": "The school prohibits students from bringing cell phones."
+      },
+      {
+        "id": 393,
+        "text": "外の騒音のせいで彼は仕事に集中できなかった。",
+        "answer": "The noise outside hindered him from concentrating on his work."
+      }
+    ]
+  },
+  {
+    "category": "動名詞_6",
+    "items": [
+      {
+        "id": 394,
+        "text": "この言語を学ぶことは無駄だ。",
+        "answer": "It is no use learning this language."
+      },
+      {
+        "id": 395,
+        "text": "彼を説得しようとしても無駄だ。",
+        "answer": "It is no use trying to persuade him."
+      },
+      {
+        "id": 396,
+        "text": "すでにしてしまったことを後悔しても無駄だ。",
+        "answer": "It is no use regretting what you have already done."
+      },
+      {
+        "id": 397,
+        "text": "この事実を否定するのは不可能だ。",
+        "answer": "There is no denying this fact."
+      },
+      {
+        "id": 398,
+        "text": "将来何が起こるかわからない。",
+        "answer": "There is no knowing what will happen in the future."
+      },
+      {
+        "id": 399,
+        "text": "彼がそこに行くのを止めるのは不可能だ。",
+        "answer": "There is no stopping him from going there."
+      },
+      {
+        "id": 400,
+        "text": "この本は読む価値がある。",
+        "answer": "This book is worth reading."
+      },
+      {
+        "id": 401,
+        "text": "あの男は会う価値がない。",
+        "answer": "That man is not worth meeting."
+      },
+      {
+        "id": 402,
+        "text": "あの映画は見る価値がありますか？",
+        "answer": "Is that movie worth watching?"
+      },
+      {
+        "id": 403,
+        "text": "これらの文は暗記する価値がある。",
+        "answer": "These sentences are worth memorizing."
+      }
+    ]
+  },
+  {
+    "category": "動名詞_7",
+    "items": [
+      {
+        "id": 404,
+        "text": "彼女はその写真を見ると、いつも楽しかった学生時代を思い出す。",
+        "answer": "She never looks at the picture without remembering her happy school days."
+      },
+      {
+        "id": 405,
+        "text": "あの犬は僕を見るといつも吠えつく。",
+        "answer": "The dog never sees me without barking at me."
+      },
+      {
+        "id": 406,
+        "text": "ジャックは何かをすると必ず一つか二つ間違いを犯す。",
+        "answer": "Jack never does anything without making a mistake or two."
+      },
+      {
+        "id": 407,
+        "text": "私の祖母は私たちを訪ねてくるときはいつも素敵なプレゼントを持ってきてくれる。",
+        "answer": "My grandmother never visits us without bringing a nice present."
+      },
+      {
+        "id": 408,
+        "text": "私たちはドッと笑わずにはいられませんでした。",
+        "answer": "We couldn't help bursting into laughter."
+      },
+      {
+        "id": 409,
+        "text": "値段を聞いた時、彼女は驚かずにはいられなかった。",
+        "answer": "She couldn't help being surprised when she heard the price."
+      },
+      {
+        "id": 410,
+        "text": "部屋に入るとすぐに彼は暖房をつけた。",
+        "answer": "On getting into the room, he turned on the heater."
+      },
+      {
+        "id": 411,
+        "text": "そこに着くとすぐに彼は妻に電話をした。",
+        "answer": "On arriving there, he called his wife."
+      },
+      {
+        "id": 412,
+        "text": "車を運転するときは気をつけなさい。",
+        "answer": "Be careful in driving a car."
+      },
+      {
+        "id": 413,
+        "text": "彼は英語を勉強する際にはこの辞書を使います。",
+        "answer": "He uses this dictionary in studying English."
       }
     ]
   }
 ];
-
-export const questionsData = phrases;
-export default phrases;

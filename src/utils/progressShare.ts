@@ -1,7 +1,10 @@
 import type { BookmarkItem, DatasetConfigItem } from '../types';
 
-export const SHARE_BASE_URL = 'https://ss1.xrea.com/pleasecov.g2.xrea.com/cefr-a2b/dist/';
-export const DATASET_SHARE_ORDER = ['u2', 'u2Extra', 'standard', 'extra', 'm1'] as const;
+const SHARE_BASE_URL = 'https://ss1.xrea.com/pleasecov.g2.xrea.com/cefr-a2b/dist/';
+export const LEGACY_ADVANCED_EXTRA_KEY = 'm1';
+const ADVANCED_EXTRA_DATASETS = ['master1Extra', 'master2Extra'] as const;
+const DATASET_SHARE_ORDER = ['u2', 'u2Extra', 'standard', 'extra', LEGACY_ADVANCED_EXTRA_KEY, 'master1', 'master2'] as const;
+const ACTIVE_DATASET_SHARE_ORDER = DATASET_SHARE_ORDER.map(resolveProgressDatasetKey).concat(ADVANCED_EXTRA_DATASETS[1]);
 
 const BINARY_MAGIC_0 = 0x43; // 'C'
 const BINARY_MAGIC_1 = 0x41; // 'A'
@@ -57,6 +60,49 @@ function flattenDatasetIds(dataset: DatasetConfigItem): number[] {
   return ids;
 }
 
+export function resolveProgressDatasetKey(key: string): string {
+  return key === LEGACY_ADVANCED_EXTRA_KEY ? ADVANCED_EXTRA_DATASETS[0] : key;
+}
+
+export function isAdvancedExtraDataset(key: string): boolean {
+  return ADVANCED_EXTRA_DATASETS.some((datasetKey) => datasetKey === key);
+}
+
+export function filterItemsByQuestionId<T>(
+  items: T[],
+  dataset: DatasetConfigItem,
+  getId: (item: T) => number | string | undefined
+): T[] {
+  const ids = new Set(flattenDatasetIds(dataset).map(String));
+  return items.filter((item) => ids.has(String(getId(item))));
+}
+
+function getCompactLayout(datasets: Record<string, DatasetConfigItem>, enabledMask = 0xff) {
+  const entries: Array<{ key: string; ids: number[]; bitOffset: number }> = [];
+  let byteLength = 5;
+  let datasetMask = 0;
+
+  DATASET_SHARE_ORDER.forEach((key, bitIndex) => {
+    const mask = 1 << bitIndex;
+    if ((enabledMask & mask) === 0) return;
+
+    // 分割した追加問題は旧 m1 と同じビット列を使い、旧QRコードも読み込めるようにする。
+    const keys = key === LEGACY_ADVANCED_EXTRA_KEY ? ADVANCED_EXTRA_DATASETS : [key];
+    let bitOffset = byteLength * 8;
+    for (const datasetKey of keys) {
+      const dataset = datasets[datasetKey];
+      if (!dataset) continue;
+      const ids = flattenDatasetIds(dataset);
+      entries.push({ key: datasetKey, ids, bitOffset });
+      bitOffset += ids.length;
+      datasetMask |= mask;
+    }
+    byteLength = Math.ceil(bitOffset / 8);
+  });
+
+  return { entries, byteLength, datasetMask };
+}
+
 function isCompactBinary(bytes: Uint8Array): boolean {
   return (
     bytes.length >= 5 &&
@@ -82,24 +128,9 @@ export function encodeCompactProgress(
   snapshot: ProgressSnapshot,
   datasets: Record<string, DatasetConfigItem>
 ): string {
-  const includedEntries: Array<{ bitIndex: number; ids: number[]; completedSet: Set<number> }> = [];
-  let datasetMask = 0;
-  let bitsetByteLength = 0;
-
-  DATASET_SHARE_ORDER.forEach((key, bitIndex) => {
-    const dataset = datasets[key];
-    if (!dataset) return;
-    datasetMask |= 1 << bitIndex;
-    const ids = flattenDatasetIds(dataset);
-    const completedSet = new Set(snapshot.completedByDataset[key] || []);
-    includedEntries.push({ bitIndex, ids, completedSet });
-    bitsetByteLength += Math.ceil(ids.length / 8);
-  });
-
-  const bytes = new Uint8Array(5 + bitsetByteLength);
-  const activeIdx = DATASET_SHARE_ORDER.indexOf(
-    snapshot.activeDataset as (typeof DATASET_SHARE_ORDER)[number]
-  );
+  const { entries, byteLength, datasetMask } = getCompactLayout(datasets);
+  const bytes = new Uint8Array(byteLength);
+  const activeIdx = ACTIVE_DATASET_SHARE_ORDER.indexOf(snapshot.activeDataset);
 
   bytes[0] = BINARY_MAGIC_0;
   bytes[1] = BINARY_MAGIC_1;
@@ -107,20 +138,20 @@ export function encodeCompactProgress(
   bytes[3] = activeIdx >= 0 ? activeIdx : 0xff;
   bytes[4] = datasetMask;
 
-  let offset = 5;
-  for (const entry of includedEntries) {
+  for (const entry of entries) {
+    const completedSet = new Set(snapshot.completedByDataset[entry.key] || []);
     for (let i = 0; i < entry.ids.length; i++) {
-      if (entry.completedSet.has(entry.ids[i])) {
-        bytes[offset + (i >> 3)] |= 1 << (i & 7);
+      if (completedSet.has(entry.ids[i])) {
+        const position = entry.bitOffset + i;
+        bytes[position >> 3] |= 1 << (position & 7);
       }
     }
-    offset += Math.ceil(entry.ids.length / 8);
   }
 
   return bytesToBase64(bytes, true);
 }
 
-export function decodeCompactProgress(
+function decodeCompactProgress(
   bytes: Uint8Array,
   datasets: Record<string, DatasetConfigItem>,
   fallbackDatasetKey = 'standard'
@@ -129,38 +160,25 @@ export function decodeCompactProgress(
 
   const activeIdx = bytes[3];
   const datasetMask = bytes[4];
-  const activeCandidate = DATASET_SHARE_ORDER[activeIdx];
+  const activeCandidate = ACTIVE_DATASET_SHARE_ORDER[activeIdx];
   const activeDataset =
     activeCandidate && datasets[activeCandidate] ? activeCandidate : fallbackDatasetKey;
 
-  let expectedLength = 5;
-  const targetEntries: Array<{ key: string; ids: number[]; byteLen: number }> = [];
-
-  DATASET_SHARE_ORDER.forEach((key, bitIndex) => {
-    if ((datasetMask & (1 << bitIndex)) === 0) return;
-    const dataset = datasets[key];
-    if (!dataset) return;
-    const ids = flattenDatasetIds(dataset);
-    const byteLen = Math.ceil(ids.length / 8);
-    expectedLength += byteLen;
-    targetEntries.push({ key, ids, byteLen });
-  });
-
-  if (bytes.length !== expectedLength) {
+  const { entries, byteLength } = getCompactLayout(datasets, datasetMask);
+  if (bytes.length !== byteLength) {
     return null;
   }
 
   const completedByDataset: Record<string, number[]> = {};
-  let offset = 5;
-  for (const entry of targetEntries) {
+  for (const entry of entries) {
     const completed: number[] = [];
     for (let i = 0; i < entry.ids.length; i++) {
-      if ((bytes[offset + (i >> 3)] & (1 << (i & 7))) !== 0) {
+      const position = entry.bitOffset + i;
+      if ((bytes[position >> 3] & (1 << (position & 7))) !== 0) {
         completed.push(entry.ids[i]);
       }
     }
     completedByDataset[entry.key] = completed;
-    offset += entry.byteLen;
   }
 
   return {
@@ -189,7 +207,7 @@ export async function exportProgressText(snapshot: ProgressSnapshot): Promise<st
   return bytesToBase64(new Uint8Array(buffer));
 }
 
-export function extractImportTokenFromInput(rawInput: string): string {
+function extractImportTokenFromInput(rawInput: string): string {
   const trimmed = rawInput.trim();
   if (!trimmed) return '';
 
@@ -210,7 +228,7 @@ function sanitizeCompletedIds(
 
   for (const [key, dataset] of Object.entries(datasets)) {
     const validIds = new Set(flattenDatasetIds(dataset));
-    const list = record[key];
+    const list = record[key] ?? (isAdvancedExtraDataset(key) ? record[LEGACY_ADVANCED_EXTRA_KEY] : undefined);
     if (Array.isArray(list)) {
       const unique = new Set<number>();
       for (const id of list) {
@@ -245,9 +263,17 @@ function sanitizeBookmarks(
   const record = raw as Record<string, unknown>;
   const sanitized: Record<string, BookmarkItem[]> = {};
 
-  for (const key of Object.keys(datasets)) {
+  const legacy = record[LEGACY_ADVANCED_EXTRA_KEY];
+  const legacyBookmarks = Array.isArray(legacy) ? legacy.filter(isValidBookmarkItem) : [];
+  for (const [key, dataset] of Object.entries(datasets)) {
     const list = record[key];
-    sanitized[key] = Array.isArray(list) ? list.filter(isValidBookmarkItem) : [];
+    if (Array.isArray(list)) {
+      sanitized[key] = list.filter(isValidBookmarkItem);
+    } else {
+      sanitized[key] = isAdvancedExtraDataset(key)
+        ? filterItemsByQuestionId(legacyBookmarks, dataset, (bookmark) => bookmark.questionId)
+        : [];
+    }
   }
   return sanitized;
 }
@@ -313,7 +339,7 @@ export async function decodeImportedProgress(
     throw new Error('進捗データが含まれていません。');
   }
 
-  const activeCandidate = typeof data.activeDataset === 'string' ? data.activeDataset : '';
+  const activeCandidate = typeof data.activeDataset === 'string' ? resolveProgressDatasetKey(data.activeDataset) : '';
   const activeDataset = datasets[activeCandidate] ? activeCandidate : fallbackDatasetKey;
   const bookmarksByDataset = sanitizeBookmarks(data.bookmarksByDataset, datasets);
 

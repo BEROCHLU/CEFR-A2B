@@ -1,73 +1,87 @@
-import { getSpeechRecognition, abortRecognition, recognitionErrorMessage } from './utils/speechRecognition';
+import { getSpeechRecognition, abortRecognition, type PhraseRecognition } from './utils/speechRecognition';
 import {
+  LEGACY_ADVANCED_EXTRA_KEY,
   buildShareUrl,
   copyTextToClipboard,
   decodeImportedProgress,
   encodeCompactProgress,
   exportProgressText,
+  filterItemsByQuestionId,
+  isAdvancedExtraDataset,
+  resolveProgressDatasetKey,
   type DecodedImportData,
   type ProgressSnapshot,
 } from './utils/progressShare';
-import QRCode from 'qrcode';
 import { marked } from 'marked';
 import { phrases as u3StandardPhrases } from './data/phrases-u3';
 import { phrases as u3ExtraPhrases } from './data/phrases-u3-extra';
 import { phrases as u2Phrases } from './data/phrases-u2';
 import { phrases as u2ExtraPhrases } from './data/phrases-u2-extra';
-import { phrases as m1Phrases } from './data/phrases-m1';
+import { phrases as master1Phrases } from './data/phrases-m1';
+import { phrases as master1ExtraPhrases } from './data/phrases-m1-extra';
+import { phrases as master2Phrases } from './data/phrases-m2';
+import { phrases as master2ExtraPhrases } from './data/phrases-m2-extra';
 import type { DatasetConfigItem, FlattenedQuestion, BookmarkItem } from './types';
 import { APP_VERSION } from './version';
-import './style.css';
 
 // ========================================================
 // データセット設定（レジストリ）
 // ========================================================
 const DATASET_CONFIG: Record<string, DatasetConfigItem> = {
   u2: {
-    id: 'u2',
-    name: '基礎 (240問)',
-    shortName: '基礎',
+    name: '基礎',
     data: u2Phrases
   },
   u2Extra: {
-    id: 'u2Extra',
-    name: '基礎・追加 (100問)',
-    shortName: '基礎・追加',
+    name: '基礎・追加',
     data: u2ExtraPhrases
   },
   standard: {
-    id: 'standard',
-    name: '標準 (152問)',
-    shortName: '標準',
+    name: '標準',
     data: u3StandardPhrases
   },
   extra: {
-    id: 'extra',
-    name: '標準・追加 (67問)',
-    shortName: '標準・追加',
+    name: '標準・追加',
     data: u3ExtraPhrases
   },
-  m1: {
-    id: 'm1',
-    name: '発展 (251問)',
-    shortName: '発展',
-    data: m1Phrases
+  master1: {
+    name: '上級1',
+    data: master1Phrases
+  },
+  master1Extra: {
+    name: '上級1・追加',
+    data: master1ExtraPhrases
+  },
+  master2: {
+    name: '上級2',
+    data: master2Phrases
+  },
+  master2Extra: {
+    name: '上級2・追加',
+    data: master2ExtraPhrases
   }
 };
+
+function countDatasetQuestions(dataset: DatasetConfigItem): number {
+  return dataset.data.reduce((sum, category) => sum + category.items.length, 0);
+}
 
 // ========================================================
 // 状態管理
 // ========================================================
+type StoredDatasetItems = {
+  completed: number;
+  bookmarks: BookmarkItem;
+};
+
 class TrainerState {
   datasetStorageKey = 'cefr_a2b_active_dataset_v1';
   activeDatasetKey: string;
   completedIds: Set<number>;
   bookmarks: BookmarkItem[];
   currentQuestion: FlattenedQuestion | null = null;
-  previousQuestion: FlattenedQuestion | null = null;
   clusterCategory: string | null = null;
   clusterRemaining = 0;
-  isEvaluating = false;
   isPassed = false;
   lastEvaluation: {
     status: string;
@@ -75,11 +89,6 @@ class TrainerState {
     model_answer: string;
     alternative_answer: string;
   } | null = null;
-  qaHistory: Array<{
-    role: string;
-    text: string;
-    context?: { english: string; eval_context: string };
-  }> = [];
   lastQaResponseId: string | null = null;
 
   constructor() {
@@ -91,8 +100,9 @@ class TrainerState {
   loadActiveDatasetKey(): string {
     try {
       const saved = localStorage.getItem(this.datasetStorageKey);
-      if (saved && DATASET_CONFIG[saved]) {
-        return saved;
+      const datasetKey = resolveProgressDatasetKey(saved ?? '');
+      if (DATASET_CONFIG[datasetKey]) {
+        return datasetKey;
       }
     } catch (e) {
       console.error('Failed to load active dataset key', e);
@@ -117,7 +127,7 @@ class TrainerState {
   }
 
   getDatasetStorageKeyFor(datasetKey: string, kind: 'completed' | 'bookmarks'): string {
-    const version = datasetKey === 'm1' ? 2 : 1;
+    const version = datasetKey === LEGACY_ADVANCED_EXTRA_KEY ? 2 : 1;
     return `cefr_a2b_${kind}_${datasetKey}_v${version}`;
   }
 
@@ -125,21 +135,28 @@ class TrainerState {
     return this.getDatasetStorageKeyFor(this.activeDatasetKey, kind);
   }
 
-  loadDatasetItemsFor<T>(datasetKey: string, kind: 'completed' | 'bookmarks'): T[] {
+  loadDatasetItemsFor<K extends keyof StoredDatasetItems>(datasetKey: string, kind: K): StoredDatasetItems[K][] {
     try {
       const saved = localStorage.getItem(this.getDatasetStorageKeyFor(datasetKey, kind));
-      return saved === null ? [] : JSON.parse(saved);
+      if (saved !== null) return JSON.parse(saved);
+      if (!isAdvancedExtraDataset(datasetKey)) return [];
+
+      const legacyKey = this.getDatasetStorageKeyFor(LEGACY_ADVANCED_EXTRA_KEY, kind);
+      const legacy: StoredDatasetItems[K][] = JSON.parse(localStorage.getItem(legacyKey) ?? '[]');
+      return filterItemsByQuestionId(legacy, DATASET_CONFIG[datasetKey], (item) =>
+        typeof item === 'number' ? item : item?.questionId
+      );
     } catch {
       return [];
     }
   }
 
-  loadDatasetItems<T>(kind: 'completed' | 'bookmarks'): T[] {
-    return this.loadDatasetItemsFor<T>(this.activeDatasetKey, kind);
+  loadDatasetItems<K extends keyof StoredDatasetItems>(kind: K): StoredDatasetItems[K][] {
+    return this.loadDatasetItemsFor(this.activeDatasetKey, kind);
   }
 
   loadProgress(): number[] {
-    return this.loadDatasetItems<number>('completed');
+    return this.loadDatasetItems('completed');
   }
 
   saveProgress(): void {
@@ -156,7 +173,7 @@ class TrainerState {
   }
 
   loadBookmarks(): BookmarkItem[] {
-    return this.loadDatasetItems<BookmarkItem>('bookmarks');
+    return this.loadDatasetItems('bookmarks');
   }
 
   saveBookmarks(): void {
@@ -187,7 +204,7 @@ class TrainerState {
   }
 
   getTotalQuestionsCount(): number {
-    return this.getCurrentQuestionsData().reduce((sum, cat) => sum + cat.items.length, 0);
+    return countDatasetQuestions(this.getActiveDatasetConfig());
   }
 
   getCompletedCount(): number {
@@ -205,17 +222,7 @@ class TrainerState {
     if (!DATASET_CONFIG[newKey] || newKey === this.activeDatasetKey) return;
     this.activeDatasetKey = newKey;
     this.saveActiveDatasetKey();
-
-    this.completedIds = new Set(this.loadProgress());
-    this.bookmarks = this.loadBookmarks();
-    this.clusterCategory = null;
-    this.clusterRemaining = 0;
-    this.currentQuestion = null;
-    this.previousQuestion = null;
-    this.isPassed = false;
-    this.lastEvaluation = null;
-    this.qaHistory = [];
-    this.lastQaResponseId = null;
+    this.reloadActiveDataset();
   }
 
   exportAllSnapshot(): ProgressSnapshot {
@@ -226,11 +233,11 @@ class TrainerState {
       completedByDataset[key] =
         key === this.activeDatasetKey
           ? [...this.completedIds]
-          : this.loadDatasetItemsFor<number>(key, 'completed');
+          : this.loadDatasetItemsFor(key, 'completed');
       bookmarksByDataset[key] =
         key === this.activeDatasetKey
           ? [...this.bookmarks]
-          : this.loadDatasetItemsFor<BookmarkItem>(key, 'bookmarks');
+          : this.loadDatasetItemsFor(key, 'bookmarks');
     }
 
     return {
@@ -264,22 +271,22 @@ class TrainerState {
       this.activeDatasetKey = imported.activeDataset;
       this.saveActiveDatasetKey();
     }
+    this.reloadActiveDataset();
+  }
 
+  private reloadActiveDataset(): void {
     this.completedIds = new Set(this.loadProgress());
     this.bookmarks = this.loadBookmarks();
     this.clusterCategory = null;
     this.clusterRemaining = 0;
     this.currentQuestion = null;
-    this.previousQuestion = null;
     this.isPassed = false;
     this.lastEvaluation = null;
-    this.qaHistory = [];
     this.lastQaResponseId = null;
   }
 }
 
 const state = new TrainerState();
-let questionVersion = 0;
 let evaluationController: AbortController | null = null;
 let qaController: AbortController | null = null;
 
@@ -347,12 +354,11 @@ let toastTimer: number | null = null;
 let shareRenderVersion = 0;
 
 const BOOKMARK_ICON_SVG = `<svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
-let bookmarkRenderVersion = 0;
 
 // ========================================================
 // 音声認識 (Web Speech API / en-US)
 // ========================================================
-let recognitionInstance: any = null;
+let recognitionInstance: PhraseRecognition | null = null;
 let isListening = false;
 let stopFallbackTimer: number | null = null;
 
@@ -371,7 +377,7 @@ function resetSpeechRecognitionUI(): void {
   }
 }
 
-function finishSpeechRecognition(recognition: any, abort = false): void {
+function finishSpeechRecognition(recognition: PhraseRecognition, abort = false): void {
   clearStopFallbackTimer();
   if (recognitionInstance === recognition) {
     recognitionInstance = null;
@@ -430,7 +436,7 @@ function startSpeechRecognition(): void {
       }
     };
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event) => {
       if (recognitionInstance !== recognition) return;
       const results = event.results;
       let text = '';
@@ -450,11 +456,11 @@ function startSpeechRecognition(): void {
       elUserInput.focus();
     };
 
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event) => {
       if (recognitionInstance !== recognition) return;
       finishSpeechRecognition(recognition);
       if (event.error === 'not-allowed') {
-        alert(recognitionErrorMessage('not-allowed'));
+        alert('マイクの使用が許可されていません。ブラウザのアドレスバーからマイク権限を許可してください。');
       }
     };
 
@@ -548,18 +554,12 @@ if (elBtnSpeakModel) {
 function invalidateQuestionRequests(): void {
   stopSpeechRecognition();
   stopSpeechSynthesis();
-  questionVersion++;
   evaluationController?.abort();
   qaController?.abort();
   evaluationController = null;
   qaController = null;
-  state.isEvaluating = false;
   elBtnQaAsk.disabled = false;
   elQaInput.disabled = false;
-}
-
-function isCurrentQuestionRequest(version: number, controller: AbortController, activeController: AbortController | null): boolean {
-  return version === questionVersion && controller === activeController && !controller.signal.aborted;
 }
 
 // ========================================================
@@ -663,12 +663,27 @@ function setQuestion(q: FlattenedQuestion): void {
   document.querySelectorAll('.ai-info.active').forEach(el => el.classList.remove('active'));
   elAnswersBlock.classList.add('hidden');
   state.lastEvaluation = null;
-  state.qaHistory = [];
   state.lastQaResponseId = null;
   elQaThread.innerHTML = '';
   elQaInput.value = '';
 
   updateProgressUI();
+}
+
+function jumpToQuestion(questionId: string): boolean {
+  for (const category of state.getCurrentQuestionsData()) {
+    const item = category.items.find((candidate) => String(candidate.id) === questionId);
+    if (!item) continue;
+
+    state.clusterCategory = category.category;
+    const remaining = category.items.filter((candidate) =>
+      candidate.id !== item.id && !state.completedIds.has(candidate.id)
+    ).length;
+    state.clusterRemaining = Math.min(remaining + 1, 4);
+    setQuestion({ ...item, category: category.category });
+    return true;
+  }
+  return false;
 }
 
 function updateProgressUI(): void {
@@ -711,82 +726,60 @@ function renderProgressModal(): void {
     if (f === 'completed') btn.textContent = `クリア済み (${completed})`;
   });
 
-  elModalBody.innerHTML = '';
-  let renderedCatCount = 0;
+  const content = document.createDocumentFragment();
 
   for (const catObj of state.getCurrentQuestionsData()) {
     const catTotal = catObj.items.length;
-    const catDone = catObj.items.filter(i => state.completedIds.has(i.id)).length;
-    const catPct = catTotal > 0 ? (catDone / catTotal) * 100 : 0;
-
-    const filteredItems = catObj.items.filter(item => {
-      const isDone = state.completedIds.has(item.id);
-      if (currentModalFilter === 'completed') return isDone;
-      if (currentModalFilter === 'uncompleted') return !isDone;
-      return true;
-    });
-
-    if (filteredItems.length === 0) continue;
-    renderedCatCount++;
-
-    const catEl = document.createElement('div');
-    catEl.className = 'progress-cat';
-
-    const headerEl = document.createElement('div');
-    headerEl.className = 'progress-cat-header';
-    headerEl.innerHTML = `
-      <span class="progress-cat-title">${escapeHtml(catObj.category)}</span>
-      <div class="progress-cat-meta">
-        <div class="progress-cat-bar">
-          <div class="progress-cat-bar-fill" style="width: ${catPct}%"></div>
-        </div>
-        <span class="progress-cat-count">${catDone} / ${catTotal}</span>
-      </div>
-    `;
-    catEl.appendChild(headerEl);
-
+    let catDone = 0;
     const listEl = document.createElement('div');
     listEl.className = 'progress-item-list';
 
-    for (const item of filteredItems) {
+    for (const item of catObj.items) {
       const isDone = state.completedIds.has(item.id);
-      const isCurrent = state.currentQuestion && state.currentQuestion.id === item.id;
+      if (isDone) catDone++;
+      if (currentModalFilter === 'completed' && !isDone) continue;
+      if (currentModalFilter === 'uncompleted' && isDone) continue;
 
+      const isCurrent = state.currentQuestion?.id === item.id;
       const itemEl = document.createElement('div');
       itemEl.className = `progress-item${isDone ? ' done' : ''}${isCurrent ? ' current' : ''}`;
+      itemEl.dataset.questionId = String(item.id);
       itemEl.innerHTML = `
         <span class="progress-item-status">${isDone ? '✅' : '⬜'}</span>
         <span class="progress-item-no">No.${item.id}</span>
         <span class="progress-item-text">${escapeHtml(item.text)}</span>
         ${isCurrent ? '<span class="progress-item-current-tag">出題中</span>' : ''}
       `;
-      itemEl.addEventListener('click', () => {
-        state.clusterCategory = catObj.category;
-        const uncompletedInCat = catObj.items.filter(i => !state.completedIds.has(i.id) && i.id !== item.id);
-        state.clusterRemaining = Math.min(uncompletedInCat.length + 1, 4);
-        setQuestion({
-          id: item.id,
-          text: item.text,
-          answer: item.answer,
-          category: catObj.category
-        });
-        closeProgressModal();
-      });
       listEl.appendChild(itemEl);
     }
 
-    catEl.appendChild(listEl);
-    elModalBody.appendChild(catEl);
+    if (!listEl.childElementCount) continue;
+    const catEl = document.createElement('div');
+    catEl.className = 'progress-cat';
+    const headerEl = document.createElement('div');
+    headerEl.className = 'progress-cat-header';
+    headerEl.innerHTML = `
+      <span class="progress-cat-title">${escapeHtml(catObj.category)}</span>
+      <div class="progress-cat-meta">
+        <div class="progress-cat-bar">
+          <div class="progress-cat-bar-fill" style="width: ${(catDone / catTotal) * 100}%"></div>
+        </div>
+        <span class="progress-cat-count">${catDone} / ${catTotal}</span>
+      </div>
+    `;
+    catEl.append(headerEl, listEl);
+    content.appendChild(catEl);
   }
 
-  if (renderedCatCount === 0) {
+  if (!content.childElementCount) {
     const emptyEl = document.createElement('div');
     emptyEl.className = 'modal-empty';
     emptyEl.textContent = currentModalFilter === 'completed'
       ? 'まだクリア済みの問題はありません。'
       : 'すべての問題をクリアしています！ 🎉';
-    elModalBody.appendChild(emptyEl);
+    content.appendChild(emptyEl);
   }
+  elModalBody.replaceChildren(content);
 }
 
 function showAllCompleted(): void {
@@ -794,7 +787,6 @@ function showAllCompleted(): void {
   state.currentQuestion = null;
   state.isPassed = false;
   state.lastEvaluation = null;
-  state.qaHistory = [];
   state.lastQaResponseId = null;
   elQaThread.innerHTML = '';
   elQaInput.value = '';
@@ -876,7 +868,6 @@ function openBookmarkModal(): void {
 }
 
 function closeBookmarkModal(): void {
-  bookmarkRenderVersion++;
   elBookmarkModal.classList.add('hidden');
   elBookmarkModal.setAttribute('aria-hidden', 'true');
 }
@@ -980,27 +971,7 @@ function renderBookmarkModal(): void {
     // ジャンプボタン
     const jumpBtn = actionsEl.querySelector('.btn-jump-question') as HTMLButtonElement;
     jumpBtn.addEventListener('click', () => {
-      let targetCat = null;
-      let targetItem = null;
-      for (const cat of state.getCurrentQuestionsData()) {
-        const item = cat.items.find(i => String(i.id) === String(bm.questionId));
-        if (item) {
-          targetCat = cat;
-          targetItem = item;
-          break;
-        }
-      }
-
-      if (targetItem && targetCat) {
-        state.clusterCategory = targetCat.category;
-        const uncompletedInCat = targetCat.items.filter(i => !state.completedIds.has(i.id) && i.id !== targetItem.id);
-        state.clusterRemaining = Math.min(uncompletedInCat.length + 1, 4);
-        setQuestion({
-          id: targetItem.id,
-          text: targetItem.text,
-          answer: targetItem.answer,
-          category: targetCat.category
-        });
+      if (jumpToQuestion(String(bm.questionId))) {
         closeBookmarkModal();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -1023,7 +994,7 @@ function renderBookmarkModal(): void {
 // ========================================================
 async function evaluateAnswer(): Promise<void> {
   stopSpeechRecognition();
-  if (state.isEvaluating || !state.currentQuestion) return;
+  if (evaluationController || !state.currentQuestion) return;
 
   const english = elUserInput.value.trim();
   if (!english) {
@@ -1032,13 +1003,11 @@ async function evaluateAnswer(): Promise<void> {
     return;
   }
 
-  const version = questionVersion;
-  const question = { ...state.currentQuestion };
+  const question = state.currentQuestion;
   const controller = new AbortController();
   evaluationController = controller;
-  const isCurrent = () => isCurrentQuestionRequest(version, controller, evaluationController);
+  const isCurrent = () => controller === evaluationController;
 
-  state.isEvaluating = true;
   elBtnSubmit.disabled = true;
   elBtnSkip.disabled = true;
   elBtnAnswer.disabled = true;
@@ -1076,7 +1045,6 @@ async function evaluateAnswer(): Promise<void> {
   } finally {
     if (isCurrent()) {
       evaluationController = null;
-      state.isEvaluating = false;
     }
   }
 }
@@ -1119,7 +1087,6 @@ function handleEvaluationResult(data: any): void {
     state.isPassed = true;
     if (state.currentQuestion) {
       state.markPassed(state.currentQuestion.id);
-      state.previousQuestion = { ...state.currentQuestion };
     }
     if (state.clusterRemaining > 0) {
       state.clusterRemaining--;
@@ -1202,11 +1169,11 @@ function renderMarkdown(text: string): string {
 async function askQuestion(): Promise<void> {
   const question = elQaInput.value.trim();
   if (!question || !state.currentQuestion || qaController) return;
-  const version = questionVersion;
-  const currentQuestion = { ...state.currentQuestion };
+  const currentQuestion = state.currentQuestion;
+  const previousResponseId = state.lastQaResponseId;
   const controller = new AbortController();
   qaController = controller;
-  const isCurrent = () => isCurrentQuestionRequest(version, controller, qaController);
+  const isCurrent = () => controller === qaController;
 
   // 1. ユーザーの質問バブルを追加
   const userBubble = document.createElement('div');
@@ -1227,7 +1194,7 @@ async function askQuestion(): Promise<void> {
 
   const currentEnglish = elUserInput.value.trim();
   let evalContext = '';
-  if (state.lastEvaluation) {
+  if (!previousResponseId && state.lastEvaluation) {
     const statusLabel =
       state.lastEvaluation.status === 'pass'
         ? '合格 (pass)'
@@ -1250,12 +1217,13 @@ async function askQuestion(): Promise<void> {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'ask',
-        japanese: currentQuestion.text,
-        model_answer: currentQuestion.answer || '',
-        english: currentEnglish,
-        eval_context: evalContext,
-        question: question,
-        previous_response_id: state.lastQaResponseId || null
+        question,
+        ...(previousResponseId ? { previous_response_id: previousResponseId } : {
+          japanese: currentQuestion.text,
+          model_answer: currentQuestion.answer,
+          english: currentEnglish,
+          eval_context: evalContext,
+        }),
       })
     });
 
@@ -1331,16 +1299,6 @@ async function askQuestion(): Promise<void> {
 
     elQaThread.appendChild(aiBubble);
 
-    state.qaHistory.push({
-      role: 'user',
-      text: question,
-      context: { english: currentEnglish, eval_context: evalContext }
-    });
-    state.qaHistory.push({
-      role: 'model',
-      text: answerText
-    });
-
   } catch (err: any) {
     if (!isCurrent() || err.name === 'AbortError') return;
     loadingBubble.remove();
@@ -1367,13 +1325,11 @@ async function askQuestion(): Promise<void> {
 elBtnSubmit.addEventListener('click', evaluateAnswer);
 
 // 次の問題へボタン
-elBtnNext.addEventListener('click', () => {
-  pickNextQuestion();
-});
+elBtnNext.addEventListener('click', pickNextQuestion);
 
 // パスボタン（問題を飛ばして次へ）
 elBtnSkip.addEventListener('click', () => {
-  if (!state.isEvaluating && !state.isPassed && state.currentQuestion) {
+  if (!evaluationController && !state.isPassed && state.currentQuestion) {
     if (state.clusterRemaining > 0) {
       state.clusterRemaining--;
     }
@@ -1383,7 +1339,7 @@ elBtnSkip.addEventListener('click', () => {
 
 // 解答ボタン（模範解答を入力欄に表示）
 elBtnAnswer.addEventListener('click', () => {
-  if (!state.isEvaluating && !state.isPassed && state.currentQuestion) {
+  if (!evaluationController && !state.isPassed && state.currentQuestion) {
     stopSpeechRecognition();
     elUserInput.value = state.currentQuestion.answer;
     elUserInput.focus();
@@ -1392,8 +1348,8 @@ elBtnAnswer.addEventListener('click', () => {
 
 // 「もう一度」ボタン
 elBtnRepeat.addEventListener('click', () => {
-  if (state.previousQuestion) {
-    setQuestion({ ...state.previousQuestion });
+  if (state.isPassed && state.currentQuestion) {
+    setQuestion(state.currentQuestion);
   }
 });
 
@@ -1433,6 +1389,12 @@ elProgressModal.addEventListener('click', (e) => {
   if (e.target === elProgressModal) {
     closeProgressModal();
   }
+});
+elModalBody.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const row = event.target.closest<HTMLElement>('.progress-item');
+  const questionId = row?.dataset.questionId;
+  if (questionId && jumpToQuestion(questionId)) closeProgressModal();
 });
 
 // ブックマークバッジクリックでモーダル表示
@@ -1527,13 +1489,13 @@ document.addEventListener('click', (e) => {
 function initDatasetSelect(): void {
   if (!elDatasetSelect) return;
   elDatasetSelect.innerHTML = '';
-  Object.values(DATASET_CONFIG).forEach(cfg => {
-    const opt = document.createElement('option');
-    opt.value = cfg.id;
-    opt.textContent = cfg.name;
-    opt.selected = (cfg.id === state.activeDatasetKey);
-    elDatasetSelect.appendChild(opt);
-  });
+  for (const [key, dataset] of Object.entries(DATASET_CONFIG)) {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = `${dataset.name} (${countDatasetQuestions(dataset)}問)`;
+    elDatasetSelect.appendChild(option);
+  }
+  elDatasetSelect.value = state.activeDatasetKey;
 
   elDatasetSelect.addEventListener('change', (e) => {
     const target = e.target as HTMLSelectElement;
@@ -1570,10 +1532,7 @@ function showToast(message: string): void {
 }
 
 function getAllDatasetTotalQuestionsCount(): number {
-  return Object.values(DATASET_CONFIG).reduce(
-    (sum, cfg) => sum + cfg.data.reduce((catSum, cat) => catSum + cat.items.length, 0),
-    0
-  );
+  return Object.values(DATASET_CONFIG).reduce((sum, dataset) => sum + countDatasetQuestions(dataset), 0);
 }
 
 function applyImportedWithConfirm(decoded: DecodedImportData, successToast: string): boolean {
@@ -1629,6 +1588,8 @@ async function openShareModal(): Promise<void> {
   if (elShareQrContainer) {
     elShareQrContainer.innerHTML = '<span style="color:#475569;font-size:0.8rem;">QR生成中...</span>';
     try {
+      const { default: QRCode } = await import('qrcode');
+      if (version !== shareRenderVersion) return;
       const compactB64 = encodeCompactProgress(snapshot, DATASET_CONFIG);
       const shareUrl = buildShareUrl(compactB64);
       const svg = await QRCode.toString(shareUrl, {

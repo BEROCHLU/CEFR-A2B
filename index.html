@@ -200,7 +200,7 @@
       <div class="modal-body">
         <section class="share-section">
           <h3 class="share-section-title">📱 QRコードで別端末へ引き継ぐ</h3>
-          <p class="share-desc">全データセットのクリア進捗をURLに埋め込んでいます。別端末のカメラ等で読み取ると復元確認が開きます。</p>
+          <p class="share-desc">全データセットのクリア進捗をURLに埋め込んでいます。スマートフォンのカメラで読み取ると復元画面が開きます。</p>
           <div class="share-qr-row">
             <div id="share-qr-container" class="share-qr-box" aria-label="進捗共有用QRコード"></div>
           </div>
@@ -220,7 +220,7 @@
           <textarea
             id="share-import-input"
             class="share-textarea"
-            rows="3"
+            rows="2"
             placeholder="進捗コードを貼り付け..."
           ></textarea>
           <div class="share-actions">
@@ -232,6 +232,6 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -1373,6 +1373,3 @@ export const phrases: CategoryGroup[] = [
     ]
   }
 ];
-
-export const questionsData = phrases;
-export default phrases;

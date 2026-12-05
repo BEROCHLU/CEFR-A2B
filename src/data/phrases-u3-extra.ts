@@ -448,7 +448,3 @@ export const phrases: CategoryGroup[] = [
     ]
   }
 ];
-
-export const questionsData = phrases;
-export const questionsExtraData = phrases;
-export default phrases;

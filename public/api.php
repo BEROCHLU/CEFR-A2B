@@ -184,10 +184,6 @@ if ($action === 'evaluate') {
 // 2. 質問モード (ask)
 // ========================================================
 if ($action === 'ask') {
-    $japanese = is_string($input['japanese'] ?? null) ? trim($input['japanese']) : '';
-    $modelAnswer = is_string($input['model_answer'] ?? null) ? trim($input['model_answer']) : '';
-    $english = is_string($input['english'] ?? null) ? trim($input['english']) : '';
-    $evalContext = is_string($input['eval_context'] ?? null) ? $input['eval_context'] : '';
     $question = is_string($input['question'] ?? null) ? trim($input['question']) : '';
 
     if ($question === '') {
@@ -201,17 +197,6 @@ if ($action === 'ask') {
         echo json_encode(['error' => '質問は500文字以内で入力してください。']);
         exit;
     }
-
-    $promptPath = (realpath(__DIR__) ?: __DIR__) . '/../prompt/system-ask.md';
-    if (!file_exists($promptPath)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'システムプロンプトファイル (prompt/system-ask.md) が見つかりません。']);
-        exit;
-    }
-    $systemInstruction = trim(file_get_contents($promptPath));
-
-    // 問題の情報は履歴の上限に左右されない共通コンテキストとして保持する。
-    $systemInstruction .= "\n\n【日本語の例文】\n{$japanese}\n\n【基準の模範解答】\n{$modelAnswer}";
 
     $previousResponseId = is_string($input['previous_response_id'] ?? null) ? trim($input['previous_response_id']) : '';
 
@@ -235,9 +220,19 @@ if ($action === 'ask') {
         $payload['input'] = $question;
     } else {
         // 初回質問：システム指示と出題・回答コンテキストを含めて送信
-        $userPrompt = "【現在のユーザーが書いた英文】\n{$english}{$evalContext}\n\n【質問】\n{$question}";
-        $payload['instructions'] = $systemInstruction;
-        $payload['input'] = $userPrompt;
+        $promptPath = (realpath(__DIR__) ?: __DIR__) . '/../prompt/system-ask.md';
+        if (!file_exists($promptPath)) {
+            http_response_code(500);
+            echo json_encode(['error' => 'システムプロンプトファイル (prompt/system-ask.md) が見つかりません。']);
+            exit;
+        }
+        $systemInstruction = trim(file_get_contents($promptPath));
+        $japanese = is_string($input['japanese'] ?? null) ? trim($input['japanese']) : '';
+        $modelAnswer = is_string($input['model_answer'] ?? null) ? trim($input['model_answer']) : '';
+        $english = is_string($input['english'] ?? null) ? trim($input['english']) : '';
+        $evalContext = is_string($input['eval_context'] ?? null) ? $input['eval_context'] : '';
+        $payload['instructions'] = $systemInstruction . "\n\n【日本語の例文】\n{$japanese}\n\n【基準の模範解答】\n{$modelAnswer}";
+        $payload['input'] = "【現在のユーザーが書いた英文】\n{$english}{$evalContext}\n\n【質問】\n{$question}";
     }
 
     $response = callOpenAiResponsesApi($apiKey, $payload, $timeout);

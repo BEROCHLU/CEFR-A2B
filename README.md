@@ -13,12 +13,15 @@ An interactive Japanese-to-English composition trainer designed for mastering pr
 
 ## Key Features
 
-- **Curated Grammar Datasets (810 Prompts Total)**
+- **Curated Grammar Datasets (1,573 Prompts Total)**
   - **基礎 / Basic**: 240 foundational prompts organized by grammatical structure.
   - **基礎・追加 / Basic Extra**: 100 supplementary foundational prompts for additional practice.
   - **標準 / Standard**: 152 core prompts covering relative pronouns/adverbs, participles, causative/perception verbs, infinitive constructions, and indirect questions.
   - **標準・追加 / Standard Extra**: 67 supplementary prompts for extended practice.
-  - **発展 / Advanced**: 251 prompts covering advanced constructions such as conditionals, comparisons, concession, and inversion.
+  - **上級1 / Advanced 1**: 413 prompts on it constructions, relatives, modals, infinitives, participles, and gerunds.
+  - **上級1・追加 / Advanced 1 Extra**: 133 supplementary prompts on the same grammar topics.
+  - **上級2 / Advanced 2**: 350 prompts on conditionals, time expressions, comparisons, conjunctions, negation, concession, and other structures.
+  - **上級2・追加 / Advanced 2 Extra**: 118 supplementary prompts on conditionals and other advanced structures.
 - **Category-Clustered Scheduling**
   - Automatically groups up to 4 uncompleted prompts from the same grammatical category in a row to reinforce structural patterns before switching to a new random category.
 - **Flexible, Spoiler-Free AI Evaluation**
@@ -33,7 +36,7 @@ An interactive Japanese-to-English composition trainer designed for mastering pr
   - Maintains multi-turn conversation and reasoning context via OpenAI's `previous_response_id` and automatic context compaction, rendered cleanly in Markdown.
   - Bookmark helpful Q&A exchanges to review anytime or jump directly back to the associated question.
 - **English Voice Input & TTS Playback**
-  - Built-in microphone support (`en-US`) and model-answer text-to-speech (`speechSynthesis`) powered by the browser's Web Speech API, plus an optional standalone `SpeechPractice` React component with Longest Common Subsequence (LCS) word-matching utilities.
+  - Built-in microphone support (`en-US`) and model-answer text-to-speech (`speechSynthesis`) powered by the browser's Web Speech API.
 - **Zero-Signup Local Persistence**
   - Tracks per-dataset completion progress and saved Q&A bookmarks in `localStorage`, complete with a filterable progress modal (`All` / `Uncompleted` / `Completed`) and direct question jumping.
 
@@ -41,7 +44,7 @@ An interactive Japanese-to-English composition trainer designed for mastering pr
 
 ## Tech Stack
 
-- **Frontend**: TypeScript (Vanilla DOM main app + standalone React 19 component), Vite 8, Marked, Web Speech API, CSS3
+- **Frontend**: TypeScript, Vite, Marked, Web Speech API, CSS3
 - **Backend**: PHP 8.5 (`cURL` proxy to `https://api.openai.com/v1/responses`)
 - **AI Integration**: OpenAI Responses API (Structured Outputs & Stateful Multi-Turn Responses)
 
@@ -64,20 +67,22 @@ cefr-a2b/
 ├── scripts/
 │   └── dev-php.js                 # Dev launcher for PHP's built-in web server
 ├── src/
-│   ├── main.tsx                   # Core state management, DOM UI logic, and API client
+│   ├── main.ts                    # Core state management, DOM UI logic, and API client
 │   ├── style.css                  # Application stylesheet
 │   ├── types.ts                   # TypeScript type definitions
 │   ├── version.ts                 # Standalone application version constant
-│   ├── components/
-│   │   └── SpeechPractice.tsx     # Optional standalone React speech practice component
 │   ├── data/
 │   │   ├── phrases-u2.ts          # Basic dataset (240 items)
 │   │   ├── phrases-u2-extra.ts    # Basic Extra dataset (100 items)
 │   │   ├── phrases-u3.ts          # Standard dataset (152 items)
 │   │   ├── phrases-u3-extra.ts    # Standard Extra dataset (67 items)
-│   │   └── phrases-m1.ts          # Advanced dataset (251 items)
+│   │   ├── phrases-m1.ts          # Advanced 1 dataset (413 items)
+│   │   ├── phrases-m1-extra.ts    # Advanced 1 Extra dataset (133 items)
+│   │   ├── phrases-m2.ts          # Advanced 2 dataset (350 items)
+│   │   └── phrases-m2-extra.ts    # Advanced 2 Extra dataset (118 items)
 │   └── utils/
-│       └── speechRecognition.ts   # Web Speech API wrapper & LCS comparison logic
+│       ├── progressShare.ts       # Progress sharing and backup encoding
+│       └── speechRecognition.ts   # Web Speech API wrapper
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts

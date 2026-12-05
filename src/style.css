@@ -358,18 +358,6 @@ button:active {
   background-color: #5a3d76;
 }
 
-.btn-clear {
-  background-color: #1e293b;
-  border: 1px solid var(--card-border);
-  color: #94a3b8;
-}
-
-.btn-clear:hover:not(:disabled) {
-  background-color: #334155;
-  color: #f1f5f9;
-  border-color: #475569;
-}
-
 .btn-next {
   background-color: var(--success);
   color: white;
@@ -846,15 +834,6 @@ button:disabled {
 
 .hidden {
   display: none !important;
-}
-
-/* Footer */
-footer {
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: auto;
-  padding-top: 24px;
 }
 
 /* Progress Modal */
@@ -1374,7 +1353,7 @@ footer {
 
 .share-textarea {
   width: 100%;
-  min-height: 76px;
+  height: auto;
   resize: vertical;
   background-color: rgba(15, 23, 42, 0.8);
   border: 1px solid var(--card-border);
